@@ -123,6 +123,10 @@ document.addEventListener('DOMContentLoaded', () => {
     await page.waitForTimeout(50);
     if (page.errors.length) badLinks.push(`${label}: ${page.errors[0]}`);
   }
+  await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+  await page.locator('header a[href="#"]').evaluate(e => e.click());
+  const atTop = await page.waitForFunction(() => window.scrollY === 0).then(() => true, () => false);
+  check(atTop, 'ロゴを押すとページの先頭に戻る');
   check(!badLinks.length, 'ページ内リンクをクリックしてもエラーにならない', badLinks.join('\n      '));
 
   // ダークモード
@@ -149,21 +153,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const width = Number(w);
     const page = await open({ viewport: { width, height }, hasTouch: width < 1024 });
 
-    const menu = page.locator('#lang-menu-button');
-    if (await menu.isVisible()) {
-      await menu.hover();
-      let ok = true;
-      try {
-        await page.click('.lang-btn[data-lang="en"]');
-        await page.reload();
-        ok = await page.evaluate(() => document.documentElement.lang === 'en');
-      } catch { ok = false; }
-      check(ok, `幅 ${width}: 言語メニューで切り替えられ、再読み込み後も保たれる`);
-      await page.waitForSelector('#splash-screen', { state: 'detached' });
-      await page.mouse.move(0, height - 1);
-    } else {
-      check(false, `幅 ${width}: 言語メニューを使える`, '#lang-menu-button が表示されていない');
-    }
+    // 言語の切り替え。ヘッダーにメニューがない幅では、スマホメニューの中から選ぶ。
+    let switched = false;
+    try {
+      if (await page.isVisible('#lang-menu-button')) {
+        await page.hover('#lang-menu-button');
+        await page.click('#main-header .group .lang-btn[data-lang="en"]');
+      } else {
+        await page.click('#mobile-menu-button');
+        await page.screenshot({ path: path.join(OUT, `${width}-menu.png`) });
+        await page.click('#mobile-menu .lang-btn[data-lang="en"]');
+      }
+      await page.reload();
+      switched = await page.evaluate(() => document.documentElement.lang === 'en');
+    } catch { /* 下で FAIL にする */ }
+    check(switched, `幅 ${width}: 画面から言語を切り替えられ、再読み込み後も保たれる`);
+    await page.waitForSelector('#splash-screen', { state: 'detached' });
+    await page.mouse.move(0, height - 1);
 
     if (await page.isVisible('#mobile-menu-button')) {
       await page.click('#mobile-menu-button');

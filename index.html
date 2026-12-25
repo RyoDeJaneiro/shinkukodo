@@ -240,6 +240,13 @@
                 <li><a href="#studio" class="mobile-link text-base font-bold dark:text-white hover:text-kinako transition-colors block">Studio</a></li>
                 <li><a href="#contact" class="mobile-link text-base font-bold dark:text-white hover:text-kinako transition-colors block">Contact</a></li>
             </ul>
+            <!-- Language Switcher (Mobile) -->
+            <div class="sm:hidden flex flex-wrap gap-1 mx-6 py-3 border-t border-gray-100 dark:border-white/10">
+                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white rounded-lg hover:bg-kinako/10 transition-colors" data-lang="ja" lang="ja">日本語</button>
+                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white rounded-lg hover:bg-kinako/10 transition-colors" data-lang="en" lang="en">English</button>
+                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white rounded-lg hover:bg-kinako/10 transition-colors" data-lang="zh" lang="zh-Hans">简体中文</button>
+                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white rounded-lg hover:bg-kinako/10 transition-colors" data-lang="ar" lang="ar">العربية</button>
+            </div>
         </div>
     </header>
 
@@ -251,7 +258,7 @@
         
         <div class="max-w-7xl mx-auto px-6 lg:px-8 relative w-full">
             <div class="text-center max-w-3xl mx-auto fade-in-section is-visible">
-                <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-zunda dark:text-white dark:text-white tracking-tight leading-tight mb-6">
+                <h1 class="text-[length:clamp(1.25rem,7.2vw,1.875rem)] md:text-5xl lg:text-6xl font-extrabold text-zunda dark:text-white dark:text-white tracking-tight leading-tight mb-6">
                     <span class="block mb-2 md:mb-4 reveal-text" data-i18n="hero-line1">あふれる衝動を、</span>
                     <span class="block text-kinako reveal-text" style="transition-delay: 200ms;">
                         <span data-i18n="hero-line2">洗練されたプロダクトに。</span>
@@ -679,7 +686,7 @@
                 }
             });
 
-            document.querySelectorAll('.mobile-link').forEach(link => {
+            document.querySelectorAll('.mobile-link, .mobile-lang-btn').forEach(link => {
                 link.addEventListener('click', () => {
                     mobileMenu.classList.add('hidden');
                     menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
@@ -690,7 +697,12 @@
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
                     e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    const href = this.getAttribute('href');
+                    if (href === '#') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        return;
+                    }
+                    document.querySelector(href).scrollIntoView({
                         behavior: 'smooth'
                     });
                 });
