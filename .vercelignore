@@ -1,0 +1,8 @@
+# 公開しないファイル
+/.claude
+/CLAUDE.md
+/docs
+/src
+/tools
+/package.json
+/package-lock.json

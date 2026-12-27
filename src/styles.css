@@ -1,0 +1,59 @@
+/* 社名のロゴは、日本語の表示では漢字、ほかの言語では英字にする */
+.logo-en { display: none; }
+html:not([lang="ja"]) .logo-ja { display: none; }
+html:not([lang="ja"]) .logo-en { display: block; }
+.heading {
+    font-feature-settings: "palt";
+    word-break: auto-phrase;
+    text-wrap: balance;
+}
+p, dd {
+    word-break: auto-phrase;
+    text-wrap: pretty;
+}
+.link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 0.2s;
+}
+.link:hover {
+    text-decoration-color: currentColor;
+}
+html:not([lang="ja"]) .gwavr-reading {
+    display: none;
+}
+.header-hidden {
+    transform: translateY(-100%);
+}
+.reveal-text {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-text.is-revealed {
+    opacity: 1;
+    transform: none;
+}
+:focus-visible {
+    outline: 2px solid #1A1C1A;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+.dark :focus-visible { outline-color: #fff; }
+/* 言語を切り替えたときは、読み込み画面を出さない */
+.no-splash #splash-screen { display: none; }
+/* プライバシーポリシー: 選んだ言語の本文だけを表示する */
+[data-lang-block] { display: none; }
+html[lang="ja"] [data-lang-block="ja"], html[lang="en"] [data-lang-block="en"],
+html[lang="zh"] [data-lang-block="zh"], html[lang="ar"] [data-lang-block="ar"] { display: block; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    #splash-screen { display: none; }
+    .reveal-text { opacity: 1; transform: none; transition: none; }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

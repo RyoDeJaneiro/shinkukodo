@@ -1,6 +1,6 @@
 ---
 name: verify
-description: shinkukodo.com（index.html、privacy.html）の変更を実際のブラウザで確認する。index.html、画像、文言、スタイル、スクリプトを変更したら、コミットする前に必ず使う。docs/ だけの変更には不要。
+description: shinkukodo.com（src/、privacy.html、vercel.json）の変更を実際のブラウザで確認する。ページ、画像、文言、スタイル、スクリプトを変更したら、コミットする前に必ず使う。docs/ だけの変更には不要。
 ---
 
 # サイトの検証
@@ -25,7 +25,8 @@ node .claude/skills/verify/verify.cjs <スクリーンショットの出力先>
 
 ## スクリプトが確認すること
 
-- 4言語（ja / en / zh / ar）の翻訳キーの過不足、HTML に直接書かれた日本語と `i18nData.ja` の一致
+- 4言語（ja / en / zh / ar）の翻訳キーの過不足、公開用のページと CSS が `src/` から作り直されているか
+- 言語ごとの title、description、canonical、hreflang
 - 幅 375 / 768 / 1440 × 4言語で、文字やボタンの画面外へのはみ出し、`lang` と `dir`
 - 言語メニューが各幅で使えるか、ブラウザの言語による自動選択、選択の保存
 - ダークモードの切り替えと保存、スマホメニューの開閉、スプラッシュ画面が消えること
@@ -35,4 +36,4 @@ node .claude/skills/verify/verify.cjs <スクリーンショットの出力先>
 ## 補足
 
 - Playwright が必要。クラウド環境には入っている。手元にない場合は、リポジトリの外に入れて `NODE_PATH` で指定する。
-- 本番は Tailwind を `cdn.tailwindcss.com` から読み込む。届かない環境では npm の `tailwindcss@3` で同等の CSS を作って代用し、`INFO` にそう表示する。
+- `vercel.json` のリダイレクトは、検証用のサーバーで再現している。Vercel での実際の動きは、プレビューか本番で `curl -H 'Accept-Language: en'` などを使って確かめる。

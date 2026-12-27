@@ -5,77 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>プライバシーポリシー | 真空工堂</title>
     <meta name="description" content="真空工堂（Digital Studio Shinku-Kodo）のサイトとお問い合わせフォームでお預かりする情報の取り扱いについて。">
+    <link rel="canonical" href="https://www.shinkukodo.com/privacy.html">
     <link rel="icon" type="image/svg+xml" href="logo.svg">
     <link rel="icon" type="image/png" sizes="512x512" href="logo-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/styles.css">
     <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '"Noto Sans JP"', 'sans-serif'],
-                    },
-                    colors: {
-                        zunda: {
-                            DEFAULT: '#1A1C1A', // 黒白ハチワレの黒
-                            light: '#4A4C4A',
-                        },
-                        surface: '#FAFAFA', // 白部分
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* 社名のロゴは、日本語の表示では漢字、ほかの言語では英字にする */
-        .logo-en { display: none; }
-        html:not([lang="ja"]) .logo-ja { display: none; }
-        html:not([lang="ja"]) .logo-en { display: block; }
-        .heading {
-            font-feature-settings: "palt";
-            word-break: auto-phrase;
-            text-wrap: balance;
-        }
-        p {
-            word-break: auto-phrase;
-            text-wrap: pretty;
-        }
-        .link {
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 0.35em;
-            text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-            transition: text-decoration-color 0.2s;
-        }
-        .link:hover {
-            text-decoration-color: currentColor;
-        }
-        :focus-visible {
-            outline: 2px solid #1A1C1A;
-            outline-offset: 4px;
-            border-radius: 2px;
-        }
-        .dark :focus-visible { outline-color: #fff; }
-        /* 選んだ言語の本文だけを表示する */
-        [data-lang-block] { display: none; }
-        html[lang="ja"] [data-lang-block="ja"], html[lang="en"] [data-lang-block="en"],
-        html[lang="zh"] [data-lang-block="zh"], html[lang="ar"] [data-lang-block="ar"] { display: block; }
-    </style>
-    <script>
-        // 言語と明暗は、トップページで選んだ設定を引き継ぐ
+        // 言語と明暗は、トップページの表示を引き継ぐ
         const LANGS = ['ja', 'en', 'zh', 'ar'];
         const setLanguage = (lang) => {
             document.documentElement.lang = lang;
             document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
         };
         const browserLang = (navigator.language || '').toLowerCase().slice(0, 2);
-        const savedLang = localStorage.getItem('preferred-lang');
-        setLanguage(LANGS.includes(savedLang) ? savedLang : LANGS.includes(browserLang) ? browserLang : 'en');
+        const pageLang = new URLSearchParams(location.search).get('lang');
+        setLanguage([pageLang, localStorage.getItem('preferred-lang'), browserLang].find(l => LANGS.includes(l)) || 'en');
         const theme = localStorage.getItem('color-theme');
         if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
     </script>
@@ -139,7 +86,7 @@
                     <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">6. 利用している外部のサービス</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>フォームの受け付けと保管には、Google フォームを使っています。入力された情報は、日本国外にある Google のサーバーに保存されることがあります。</p>
-                        <p>このサイトの配信には Vercel、文字と表示の部品の読み込みには Google Fonts と Tailwind CSS の配信サービスを使っています。ページを開くと、IPアドレスやブラウザの種類などの情報が、これらの事業者に送られます。</p>
+                        <p>このサイトの配信には Vercel、文字の読み込みには Google Fonts を使っています。ページを開くと、IPアドレスやブラウザの種類などの情報が、これらの事業者に送られます。</p>
                     </div>
                 </section>
                 <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
@@ -208,7 +155,7 @@
                     <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">6. Outside services</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>The contact form is received and stored with Google Forms. What you enter may be stored on Google servers outside Japan.</p>
-                        <p>This site is hosted on Vercel, and loads fonts and styling from Google Fonts and the Tailwind CSS delivery service. When you open a page, information such as your IP address and browser type is sent to these companies.</p>
+                        <p>This site is hosted on Vercel, and loads its fonts from Google Fonts. When you open a page, information such as your IP address and browser type is sent to these companies.</p>
                     </div>
                 </section>
                 <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
@@ -277,7 +224,7 @@
                     <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">6. 使用的外部服务</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>联系表单的接收和保存使用 Google 表单。您填写的信息可能会保存在日本境外的 Google 服务器上。</p>
-                        <p>本网站由 Vercel 托管，并从 Google Fonts 和 Tailwind CSS 的分发服务加载字体与样式。打开页面时，IP地址、浏览器类型等信息会发送给这些公司。</p>
+                        <p>本网站由 Vercel 托管，并从 Google Fonts 加载字体。打开页面时，IP地址、浏览器类型等信息会发送给这两家公司。</p>
                     </div>
                 </section>
                 <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
@@ -346,7 +293,7 @@
                     <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">6. الخدمات الخارجية المستخدمة</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>نستخدم Google Forms لاستلام الرسائل وحفظها، وقد تُحفظ المعلومات التي تدخلها على خوادم Google خارج اليابان.</p>
-                        <p>يُستضاف هذا الموقع على Vercel، ويحمّل الخطوط والتنسيقات من Google Fonts وخدمة توزيع Tailwind CSS. وعند فتح الصفحة تُرسل إلى هذه الشركات معلومات مثل عنوان IP ونوع المتصفح.</p>
+                        <p>يُستضاف هذا الموقع على Vercel، ويحمّل الخطوط من Google Fonts. وعند فتح الصفحة تُرسل إلى هاتين الشركتين معلومات مثل عنوان IP ونوع المتصفح.</p>
                     </div>
                 </section>
                 <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
@@ -388,11 +335,13 @@
         const show = () => {
             const lang = document.documentElement.lang;
             document.title = document.querySelector(`[data-lang-block="${lang}"] h1`).textContent + (lang === 'ja' || lang === 'zh' ? ' | 真空工堂' : ' | Shinku-Kodo');
+            document.querySelector('header a').href = lang === 'ja' ? '/?lang=ja' : `/${lang}/`;
             document.querySelectorAll('#lang-switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
         };
         document.querySelectorAll('#lang-switch button').forEach(b => b.addEventListener('click', () => {
             setLanguage(b.dataset.lang);
             localStorage.setItem('preferred-lang', b.dataset.lang);
+            history.replaceState(null, '', location.pathname);
             show();
         }));
         show();
