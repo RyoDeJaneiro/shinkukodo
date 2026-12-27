@@ -212,6 +212,29 @@ document.addEventListener('DOMContentLoaded', () => {
     await page.context().close();
   }));
 
+  // プライバシーポリシー。4言語の本文が1つずつ表示され、項目の数がそろっているか
+  await Promise.all([375, 1440].map(async width => {
+    const page = await open({ viewport: { width, height: 900 } });
+    await page.click('footer a[href="privacy.html"]');
+    await page.waitForSelector('#lang-switch');
+    const counts = new Set();
+    for (const lang of LANGS) {
+      await page.click(`#lang-switch button[data-lang="${lang}"]`);
+      await page.waitForTimeout(300);
+      const state = await page.evaluate(() => {
+        const shown = [...document.querySelectorAll('[data-lang-block]')].filter(e => e.offsetHeight);
+        return { shown: shown.map(e => e.dataset.langBlock).join(), sections: shown[0]?.querySelectorAll('section').length,
+          lang: document.documentElement.lang, dir: document.documentElement.dir, overflow: document.documentElement.scrollWidth > window.innerWidth };
+      });
+      counts.add(state.sections);
+      check(state.shown === lang && state.lang === lang && state.dir === (lang === 'ar' ? 'rtl' : 'ltr') && !state.overflow,
+        `プライバシーポリシー 幅 ${width} / ${lang}: その言語だけが表示され、はみ出しがない`, JSON.stringify(state));
+      await page.screenshot({ path: path.join(OUT, `privacy-${width}-${lang}.png`), fullPage: true });
+    }
+    check(counts.size === 1 && !page.errors.length, `プライバシーポリシー 幅 ${width}: 項目の数が4言語でそろい、JavaScript エラーがない`, page.errors.join(' / '));
+    await page.context().close();
+  }));
+
   // 外部リンク
   const context = await browser.newContext();
   for (const url of external) {

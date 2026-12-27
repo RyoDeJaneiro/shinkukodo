@@ -68,7 +68,7 @@
             word-break: auto-phrase;
             text-wrap: balance;
         }
-        p {
+        p, dd {
             word-break: auto-phrase;
             text-wrap: pretty;
         }
@@ -194,13 +194,13 @@
     <main class="max-w-6xl mx-auto px-6 lg:px-8">
         <!-- Hero -->
         <section class="pt-36 md:pt-48 pb-20 md:pb-28">
-            <h1 class="heading text-[length:clamp(1.25rem,7.2vw,3.5rem)] font-bold text-zunda dark:text-white leading-[1.4]">
+            <h1 class="heading text-[length:clamp(1.25rem,7.2vw,4rem)] font-bold text-zunda dark:text-white leading-[1.4]">
                 <span class="block reveal-text" data-i18n="hero-line1">あふれる衝動を、</span>
                 <span class="block reveal-text" style="transition-delay: 150ms;" data-i18n="hero-line2">洗練されたプロダクトに。</span>
             </h1>
-            <div class="mt-8 md:mt-14 grid md:grid-cols-12 gap-x-10">
-                <div class="md:col-start-5 md:col-span-8">
-                    <p class="max-w-2xl leading-loose" data-i18n="hero-desc">真空工堂は、個人開発から生まれたソフトウェア開発スタジオです。Webサービスとモバイルアプリを、企画から公開後の運用まで手がけています。</p>
+            <div class="mt-8 md:mt-10">
+                <div>
+                    <p class="max-w-2xl md:text-lg leading-loose md:leading-loose" data-i18n="hero-desc">真空工堂は、個人開発から生まれたソフトウェア開発スタジオです。Webサービスとモバイルアプリを、企画から公開後の運用まで手がけています。</p>
                     <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
                         <a href="#contact" class="inline-flex items-center px-7 py-3 rounded-full font-medium text-white bg-zunda dark:bg-white dark:text-zunda hover:bg-black dark:hover:bg-gray-200 transition-colors" data-i18n="hero-cta-contact">開発を相談する</a>
                         <a href="#business" class="link font-medium text-zunda dark:text-white" data-i18n="discover-more">開発実績を見る</a>
@@ -222,8 +222,25 @@
                         <h3 class="heading md:mt-3.5 text-2xl font-bold text-zunda dark:text-white">GWAVR<span class="gwavr-reading ms-3 text-sm font-medium text-zunda-light dark:text-gray-400">グアバー</span></h3>
                     </div>
                     <div class="md:col-span-8">
-                        <p class="max-w-2xl mb-4 leading-loose" data-i18n="gwavr-desc">クィアなクリエイターのPodcastやブログを集めたメディアです。コンセプトは「Voice of Queers」。100番組以上の配信をAIで文字起こしし、「あの話をしていた回」を探せる仕組みもつくっています。</p>
-                        <a href="https://www.gwavr.com" target="_blank" rel="noopener noreferrer" class="link font-medium text-zunda dark:text-white" data-i18n="gwavr-link">gwavr.com を見る</a>
+                        <p class="max-w-2xl mb-5 leading-loose" data-i18n="gwavr-desc">クィアなクリエイターのPodcastやブログを集めたメディアです。コンセプトは「Voice of Queers」。番組の紹介文だけでは、どの回で何を話しているのかわかりません。そこで、100番組以上の配信をAIで文字起こしし、話題ごとの索引から聴きたい回を探せるようにしました。</p>
+                        <dl class="max-w-2xl mb-5 space-y-2 text-sm">
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400" data-i18n="fact-release">公開</dt>
+                                <dd class="leading-7 text-zunda dark:text-white" data-i18n="gwavr-release">Webサイト、iOSアプリ（2026年10月）</dd>
+                            </div>
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400" data-i18n="fact-role">担当</dt>
+                                <dd class="leading-7 text-zunda dark:text-white" data-i18n="gwavr-role">企画、デザイン、WebとiOSアプリの開発、文字起こしと索引づくりの仕組み、運営</dd>
+                            </div>
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400" data-i18n="fact-tech">技術</dt>
+                                <dd class="leading-7 text-zunda dark:text-white" data-i18n="gwavr-tech">Next.js、React Native（Expo）、Supabase、Whisper、Gemma</dd>
+                            </div>
+                        </dl>
+                        <div class="flex flex-wrap gap-x-8 gap-y-3">
+                            <a href="https://www.gwavr.com" target="_blank" rel="noopener noreferrer" class="link font-medium text-zunda dark:text-white" data-i18n="gwavr-link">gwavr.com を見る</a>
+                            <a href="https://apps.apple.com/jp/app/gwavr/id6791198268" target="_blank" rel="noopener noreferrer" class="link font-medium text-zunda dark:text-white" data-i18n="gwavr-store-link">App Store で見る</a>
+                        </div>
                     </div>
                 </article>
                 <article class="grid md:grid-cols-12 gap-x-10 gap-y-5">
@@ -232,7 +249,21 @@
                         <h3 class="heading md:mt-3.5 text-2xl font-bold text-zunda dark:text-white">Rootna</h3>
                     </div>
                     <div class="md:col-span-8">
-                        <p class="max-w-2xl mb-4 leading-loose" data-i18n="rootna-desc">アラビア語の「語根（Root）」から、単語のつながりをたどれる語彙学習Webアプリです。紙の辞書では見えにくい派生語の広がりを、AIを使って整理しています。</p>
+                        <p class="max-w-2xl mb-5 leading-loose" data-i18n="rootna-desc">アラビア語の「語根（Root）」から、単語のつながりをたどれる語彙学習Webアプリです。紙の辞書では見えにくい派生語の広がりを、AIを使って整理しています。調べた単語は保存でき、クイズで復習できます。</p>
+                        <dl class="max-w-2xl mb-5 space-y-2 text-sm">
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400" data-i18n="fact-release">公開</dt>
+                                <dd class="leading-7 text-zunda dark:text-white" data-i18n="rootna-release">Webアプリ</dd>
+                            </div>
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400" data-i18n="fact-role">担当</dt>
+                                <dd class="leading-7 text-zunda dark:text-white" data-i18n="rootna-role">企画、デザイン、開発、運営</dd>
+                            </div>
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400" data-i18n="fact-tech">技術</dt>
+                                <dd class="leading-7 text-zunda dark:text-white" data-i18n="rootna-tech">React、Supabase、Gemini API</dd>
+                            </div>
+                        </dl>
                         <a href="https://rootna.net" target="_blank" rel="noopener noreferrer" class="link font-medium text-zunda dark:text-white" data-i18n="rootna-link">rootna.net を見る</a>
                     </div>
                 </article>
@@ -252,6 +283,41 @@
                     <li data-i18n="cap-design">企画とUI設計</li>
                 </ul>
             </div>
+        </section>
+
+        <!-- Flow -->
+        <section id="flow" class="scroll-mt-16 grid md:grid-cols-12 gap-x-10 gap-y-6 border-t border-zunda/15 dark:border-white/15 pt-10 md:pt-14 pb-20 md:pb-32">
+            <h2 class="heading md:col-span-4 text-2xl font-bold text-zunda dark:text-white" data-i18n="flow-title">ご依頼の流れ</h2>
+            <ol class="md:col-span-8 max-w-2xl space-y-8">
+                <li class="grid grid-cols-[2rem_1fr] gap-x-2">
+                    <span class="leading-7 text-zunda-light dark:text-gray-400">1</span>
+                    <div>
+                        <h3 class="leading-7 font-bold text-zunda dark:text-white" data-i18n="flow1-title">ご相談</h3>
+                        <p class="mt-1 leading-loose" data-i18n="flow1-desc">フォームから、作りたいものや困っていることをお送りください。構想の段階でもかまいません。通常、2〜3営業日以内にお返事します。</p>
+                    </div>
+                </li>
+                <li class="grid grid-cols-[2rem_1fr] gap-x-2">
+                    <span class="leading-7 text-zunda-light dark:text-gray-400">2</span>
+                    <div>
+                        <h3 class="leading-7 font-bold text-zunda dark:text-white" data-i18n="flow2-title">内容の整理とお見積もり</h3>
+                        <p class="mt-1 leading-loose" data-i18n="flow2-desc">目的、必要な機能、時期、ご予算を伺い、最初に作る範囲を決めます。そのうえで、費用と期間をお見積もりします。</p>
+                    </div>
+                </li>
+                <li class="grid grid-cols-[2rem_1fr] gap-x-2">
+                    <span class="leading-7 text-zunda-light dark:text-gray-400">3</span>
+                    <div>
+                        <h3 class="leading-7 font-bold text-zunda dark:text-white" data-i18n="flow3-title">設計と開発</h3>
+                        <p class="mt-1 leading-loose" data-i18n="flow3-desc">画面と仕組みを設計し、開発します。途中で動くものをお見せして、確認しながら進めます。</p>
+                    </div>
+                </li>
+                <li class="grid grid-cols-[2rem_1fr] gap-x-2">
+                    <span class="leading-7 text-zunda-light dark:text-gray-400">4</span>
+                    <div>
+                        <h3 class="leading-7 font-bold text-zunda dark:text-white" data-i18n="flow4-title">公開と運用</h3>
+                        <p class="mt-1 leading-loose" data-i18n="flow4-desc">公開の作業まで行います。公開後の修正や機能の追加も、ご希望に合わせて続けて担当します。</p>
+                    </div>
+                </li>
+            </ol>
         </section>
 
         <!-- Studio -->
@@ -295,6 +361,7 @@
     <!-- Footer -->
     <footer class="max-w-6xl mx-auto px-6 lg:px-8">
         <div class="border-t border-zunda/15 dark:border-white/15 py-8 text-sm text-zunda-light dark:text-gray-400">
+            <p class="mb-2"><a href="privacy.html" class="link" data-i18n="footer-privacy">プライバシーポリシー</a></p>
             <p data-i18n="footer-rights">&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved.</p>
         </div>
     </footer>
@@ -429,9 +496,9 @@
                 "discover-more": "開発実績を見る",
                 "business-title": "開発実績",
                 "business-desc": "企画から運用まで、すべて自社で手がけているプロダクトです。",
-                "gwavr-desc": "クィアなクリエイターのPodcastやブログを集めたメディアです。コンセプトは「Voice of Queers」。100番組以上の配信をAIで文字起こしし、「あの話をしていた回」を探せる仕組みもつくっています。",
+                "gwavr-desc": "クィアなクリエイターのPodcastやブログを集めたメディアです。コンセプトは「Voice of Queers」。番組の紹介文だけでは、どの回で何を話しているのかわかりません。そこで、100番組以上の配信をAIで文字起こしし、話題ごとの索引から聴きたい回を探せるようにしました。",
                 "gwavr-link": "gwavr.com を見る",
-                "rootna-desc": "アラビア語の「語根（Root）」から、単語のつながりをたどれる語彙学習Webアプリです。紙の辞書では見えにくい派生語の広がりを、AIを使って整理しています。",
+                "rootna-desc": "アラビア語の「語根（Root）」から、単語のつながりをたどれる語彙学習Webアプリです。紙の辞書では見えにくい派生語の広がりを、AIを使って整理しています。調べた単語は保存でき、クイズで復習できます。",
                 "rootna-link": "rootna.net を見る",
                 "about-title": "真空工堂について",
                 "about-desc": "自社のサービスを企画から手がけ、開発と運営を続けています。外部からの開発のご依頼も、同じやり方でお受けしています。<br>ご相談から設計、実装、公開後の運用まで、開発者が直接担当します。",
@@ -452,7 +519,27 @@
                 "contact-title": "お問い合わせ",
                 "contact-card-desc": "新しいサービスの立ち上げ、アプリの開発、AI機能の追加など、内容が固まっていない段階でもご相談いただけます。通常、2〜3営業日以内にお返事します。",
                 "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved.",
-                "contact-btn": "フォームを開く"
+                "contact-btn": "フォームを開く",
+                "fact-release": "公開",
+                "fact-role": "担当",
+                "fact-tech": "技術",
+                "gwavr-release": "Webサイト、iOSアプリ（2026年10月）",
+                "gwavr-role": "企画、デザイン、WebとiOSアプリの開発、文字起こしと索引づくりの仕組み、運営",
+                "gwavr-tech": "Next.js、React Native（Expo）、Supabase、Whisper、Gemma",
+                "gwavr-store-link": "App Store で見る",
+                "rootna-release": "Webアプリ",
+                "rootna-role": "企画、デザイン、開発、運営",
+                "rootna-tech": "React、Supabase、Gemini API",
+                "flow-title": "ご依頼の流れ",
+                "flow1-title": "ご相談",
+                "flow1-desc": "フォームから、作りたいものや困っていることをお送りください。構想の段階でもかまいません。通常、2〜3営業日以内にお返事します。",
+                "flow2-title": "内容の整理とお見積もり",
+                "flow2-desc": "目的、必要な機能、時期、ご予算を伺い、最初に作る範囲を決めます。そのうえで、費用と期間をお見積もりします。",
+                "flow3-title": "設計と開発",
+                "flow3-desc": "画面と仕組みを設計し、開発します。途中で動くものをお見せして、確認しながら進めます。",
+                "flow4-title": "公開と運用",
+                "flow4-desc": "公開の作業まで行います。公開後の修正や機能の追加も、ご希望に合わせて続けて担当します。",
+                "footer-privacy": "プライバシーポリシー"
             },
             en: {
                 "nav-business": "Projects",
@@ -466,9 +553,9 @@
                 "discover-more": "See the work",
                 "business-title": "Projects",
                 "business-desc": "Products planned, built and run entirely in-house.",
-                "gwavr-desc": "A home for podcasts and blogs by queer creators, built around the idea of “Voice of Queers”. More than 100 shows are transcribed with AI, so you can look for the episode where they talked about that one thing.",
+                "gwavr-desc": "A home for podcasts and blogs by queer creators, built around the idea of “Voice of Queers”. A show’s description rarely tells you what each episode is about, so more than 100 shows are transcribed with AI and indexed by topic to help you find the one you want to hear.",
                 "gwavr-link": "Visit gwavr.com",
-                "rootna-desc": "A web app for learning Arabic vocabulary by following words back to their shared root. It uses AI to map out the related words that are hard to see in a paper dictionary.",
+                "rootna-desc": "A web app for learning Arabic vocabulary by following words back to their shared root. It uses AI to map out the related words that are hard to see in a paper dictionary. You can save the words you look up and review them with quizzes.",
                 "rootna-link": "Visit rootna.net",
                 "about-title": "About Shinku-Kodo",
                 "about-desc": "I plan, build and run my own products, and take on development work for others in the same way.<br>From the first conversation through design, development and post-launch operation, you deal directly with the developer.",
@@ -489,7 +576,27 @@
                 "contact-title": "Contact",
                 "contact-card-desc": "A new service, an app, an AI feature for something you already run: you can write before the details are settled. I usually reply within 2–3 business days.",
                 "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved.",
-                "contact-btn": "Open the form"
+                "contact-btn": "Open the form",
+                "fact-release": "Released",
+                "fact-role": "Role",
+                "fact-tech": "Built with",
+                "gwavr-release": "Website, iOS app (October 2026)",
+                "gwavr-role": "Planning, design, web and iOS development, the transcription and indexing system, operation",
+                "gwavr-tech": "Next.js, React Native (Expo), Supabase, Whisper, Gemma",
+                "gwavr-store-link": "View on the App Store",
+                "rootna-release": "Web app",
+                "rootna-role": "Planning, design, development, operation",
+                "rootna-tech": "React, Supabase, Gemini API",
+                "flow-title": "How a project runs",
+                "flow1-title": "Get in touch",
+                "flow1-desc": "Use the form to tell me what you want to build or what you are stuck on. It doesn’t have to be settled yet. I usually reply within 2–3 business days.",
+                "flow2-title": "Scope and estimate",
+                "flow2-desc": "We go over the goal, the features you need, the timing and your budget, and decide what to build first. You then get an estimate of the cost and schedule.",
+                "flow3-title": "Design and development",
+                "flow3-desc": "I design the screens and the system, then build them. You see working versions along the way, so we can check and adjust as we go.",
+                "flow4-title": "Launch and after",
+                "flow4-desc": "I handle the launch itself. Fixes and new features after launch can continue with me if you would like.",
+                "footer-privacy": "Privacy policy"
             },
             zh: {
                 "nav-business": "开发实绩",
@@ -503,9 +610,9 @@
                 "discover-more": "查看实绩",
                 "business-title": "开发实绩",
                 "business-desc": "从企划到运营，全部由工作室自己完成的产品。",
-                "gwavr-desc": "汇集酷儿创作者播客与博客的媒体，理念是“Voice of Queers”。我们用AI为100多个播客节目生成文字稿，方便找到“聊过那件事的那一集”。",
+                "gwavr-desc": "汇集酷儿创作者播客与博客的媒体，理念是“Voice of Queers”。只看节目简介，很难知道每一集聊了什么。因此，我们用AI为100多个播客节目生成文字稿，并按话题建立索引，方便找到想听的那一集。",
                 "gwavr-link": "访问 gwavr.com",
-                "rootna-desc": "从阿拉伯语的“词根（Root）”出发，沿着单词之间的联系学习词汇的Web应用。纸质词典里不容易看清的派生词关系，用AI做了整理。",
+                "rootna-desc": "从阿拉伯语的“词根（Root）”出发，沿着单词之间的联系学习词汇的Web应用。纸质词典里不容易看清的派生词关系，用AI做了整理。查过的单词可以保存，并通过测验复习。",
                 "rootna-link": "访问 rootna.net",
                 "about-title": "关于真空工堂",
                 "about-desc": "我们自己企划、开发并运营产品，也以同样的方式承接外部的开发委托。<br>从最初的沟通到设计、开发和上线后的运营，都由开发者本人直接负责。",
@@ -526,7 +633,27 @@
                 "contact-title": "联系",
                 "contact-card-desc": "新服务的启动、应用开发、添加AI功能等，内容还没有确定也可以来信咨询。通常会在2-3个工作日内回复。",
                 "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. 保留所有权利。",
-                "contact-btn": "打开表单"
+                "contact-btn": "打开表单",
+                "fact-release": "发布",
+                "fact-role": "负责",
+                "fact-tech": "技术",
+                "gwavr-release": "网站、iOS应用（2026年10月）",
+                "gwavr-role": "企划、设计、网站与iOS应用开发、文字稿与索引系统、运营",
+                "gwavr-tech": "Next.js、React Native（Expo）、Supabase、Whisper、Gemma",
+                "gwavr-store-link": "在 App Store 查看",
+                "rootna-release": "Web应用",
+                "rootna-role": "企划、设计、开发、运营",
+                "rootna-tech": "React、Supabase、Gemini API",
+                "flow-title": "委托流程",
+                "flow1-title": "咨询",
+                "flow1-desc": "请通过表单告诉我们想做的产品或遇到的问题，内容还没有确定也没关系。通常会在2-3个工作日内回复。",
+                "flow2-title": "梳理内容与报价",
+                "flow2-desc": "了解目的、所需功能、时间和预算，确定首先开发的范围，然后提供费用和工期的报价。",
+                "flow3-title": "设计与开发",
+                "flow3-desc": "设计界面与系统并进行开发。过程中会展示可以实际运行的版本，边确认边推进。",
+                "flow4-title": "上线与运营",
+                "flow4-desc": "负责到上线为止的工作。上线后的修改和功能追加，也可以根据您的需要继续负责。",
+                "footer-privacy": "隐私政策"
             },
             ar: {
                 "nav-business": "الأعمال",
@@ -540,9 +667,9 @@
                 "discover-more": "شاهد الأعمال",
                 "business-title": "الأعمال",
                 "business-desc": "منتجات نتولاها بالكامل بأنفسنا، من التخطيط إلى التشغيل.",
-                "gwavr-desc": "منصة تجمع بودكاست ومدونات المبدعين الكويريين، وفكرتها «Voice of Queers». نفرّغ أكثر من 100 برنامج بودكاست نصياً بالذكاء الاصطناعي لتسهيل العثور على الحلقة التي دار فيها ذلك الحديث.",
+                "gwavr-desc": "منصة تجمع بودكاست ومدونات المبدعين الكويريين، وفكرتها «Voice of Queers». وصف البرنامج وحده لا يكفي لمعرفة ما يدور في كل حلقة، لذلك نفرّغ أكثر من 100 برنامج بودكاست نصياً بالذكاء الاصطناعي ونفهرسها حسب الموضوع لتسهيل العثور على الحلقة التي تريد سماعها.",
                 "gwavr-link": "زيارة gwavr.com",
-                "rootna-desc": "تطبيق ويب لتعلّم المفردات العربية بتتبّع الكلمات انطلاقاً من جذرها. يستخدم الذكاء الاصطناعي لترتيب المشتقات التي يصعب رؤية ترابطها في القاموس الورقي.",
+                "rootna-desc": "تطبيق ويب لتعلّم المفردات العربية بتتبّع الكلمات انطلاقاً من جذرها. يستخدم الذكاء الاصطناعي لترتيب المشتقات التي يصعب رؤية ترابطها في القاموس الورقي. ويمكنك حفظ الكلمات التي تبحث عنها ومراجعتها باختبارات قصيرة.",
                 "rootna-link": "زيارة rootna.net",
                 "about-title": "عن Shinku-Kodo",
                 "about-desc": "نخطط منتجاتنا ونطوّرها ونشغّلها بأنفسنا، ونقبل طلبات التطوير من الآخرين بالطريقة نفسها.<br>من المحادثة الأولى إلى التصميم والبرمجة والتشغيل بعد الإطلاق، تتعامل مباشرة مع المطوّر.",
@@ -563,7 +690,27 @@
                 "contact-title": "اتصل بنا",
                 "contact-card-desc": "خدمة جديدة أو تطبيق أو ميزة ذكاء اصطناعي: يمكنك مراسلتنا حتى قبل أن تتضح التفاصيل. نرد عادة خلال 2-3 أيام عمل.",
                 "footer-rights": "جميع الحقوق محفوظة &copy; 2026 لاستوديو Shinku-Kodo الرقمي.",
-                "contact-btn": "افتح النموذج"
+                "contact-btn": "افتح النموذج",
+                "fact-release": "الإصدار",
+                "fact-role": "الدور",
+                "fact-tech": "التقنيات",
+                "gwavr-release": "موقع ويب، وتطبيق iOS (أكتوبر 2026)",
+                "gwavr-role": "التخطيط، والتصميم، وتطوير الموقع وتطبيق iOS، ونظام التفريغ النصي والفهرسة، والتشغيل",
+                "gwavr-tech": "<bdi>Next.js, React Native (Expo), Supabase, Whisper, Gemma</bdi>",
+                "gwavr-store-link": "عرض في App Store",
+                "rootna-release": "تطبيق ويب",
+                "rootna-role": "التخطيط، والتصميم، والتطوير، والتشغيل",
+                "rootna-tech": "<bdi>React, Supabase, Gemini API</bdi>",
+                "flow-title": "كيف يسير المشروع",
+                "flow1-title": "التواصل",
+                "flow1-desc": "أخبرنا عبر النموذج بما تريد بناءه أو بالمشكلة التي تواجهها، حتى لو لم تتضح التفاصيل بعد. نرد عادة خلال 2-3 أيام عمل.",
+                "flow2-title": "تحديد النطاق والتكلفة",
+                "flow2-desc": "نناقش الهدف والميزات المطلوبة والموعد والميزانية، ونحدد ما نبنيه أولاً، ثم نقدّم تقديراً للتكلفة والمدة.",
+                "flow3-title": "التصميم والتطوير",
+                "flow3-desc": "نصمم الواجهات والنظام ثم نطوّرهما. ونعرض عليك نسخاً تعمل فعلياً أثناء التطوير لنراجعها معاً خطوة بخطوة.",
+                "flow4-title": "الإطلاق والتشغيل",
+                "flow4-desc": "نتولى أعمال الإطلاق، ويمكننا بعده مواصلة الإصلاحات وإضافة الميزات بحسب رغبتك.",
+                "footer-privacy": "سياسة الخصوصية"
             }
         };
 

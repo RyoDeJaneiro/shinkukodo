@@ -1,6 +1,6 @@
 ---
 name: verify
-description: shinkukodo.com（index.html）の変更を実際のブラウザで確認する。index.html、画像、文言、スタイル、スクリプトを変更したら、コミットする前に必ず使う。docs/ だけの変更には不要。
+description: shinkukodo.com（index.html、privacy.html）の変更を実際のブラウザで確認する。index.html、画像、文言、スタイル、スクリプトを変更したら、コミットする前に必ず使う。docs/ だけの変更には不要。
 ---
 
 # サイトの検証
