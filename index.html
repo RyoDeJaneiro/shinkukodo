@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Studio Shinku-Kodo | 真空工堂</title>
-    <meta name="description" content="モダンな技術とアイデアで、新しい価値を創造するパーソナルソフトウェア開発スタジオ「真空工堂（Digital Studio Shinku-Kodo）」の公式コーポレートサイト。">
+    <meta name="description" content="個人開発から生まれたソフトウェア開発スタジオ「真空工堂（Digital Studio Shinku-Kodo）」の公式サイト。Webサービスとモバイルアプリを、企画から公開後の運用まで手がけています。">
     <meta property="og:title" content="Digital Studio Shinku-Kodo | 真空工堂">
-    <meta property="og:description" content="モダンな技術とアイデアで、新しい価値を創造するパーソナルソフトウェア開発スタジオ「真空工堂（Digital Studio Shinku-Kodo）」の公式コーポレートサイト。">
+    <meta property="og:description" content="個人開発から生まれたソフトウェア開発スタジオ「真空工堂（Digital Studio Shinku-Kodo）」の公式サイト。Webサービスとモバイルアプリを、企画から公開後の運用まで手がけています。">
     <meta property="og:url" content="https://shinkukodo.com/">
     <meta property="og:image" content="https://shinkukodo.com/ogp.jpg">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link rel="apple-touch-icon" href="logo.jpg">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="logo-512.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -24,8 +25,8 @@
       "@type": "Organization",
       "name": "真空工堂 (Digital Studio Shinku-Kodo)",
       "url": "https://shinkukodo.com/",
-      "logo": "https://shinkukodo.com/logo.jpg",
-      "description": "モダンな技術とアイデアで、新しい価値を創造するパーソナルソフトウェア開発スタジオ",
+      "logo": "https://shinkukodo.com/logo-512.png",
+      "description": "Webサービスとモバイルアプリを、企画から公開後の運用まで手がけるソフトウェア開発スタジオ",
       "address": {
         "@type": "PostalAddress",
         "postalCode": "060-0004",
@@ -50,182 +51,126 @@
                         kinako: {
                             DEFAULT: '#C39A6B', // キジ白のブラウン
                             light: '#E3CBA8',
-                            dark: '#997345',
+                            dark: '#8A6132',
                         },
                         zunda: {
                             DEFAULT: '#1A1C1A', // 黒白ハチワレの黒
                             light: '#4A4C4A',
                         },
                         surface: '#FAFAFA', // 白部分
-                    },
-                    animation: {
-                        'gradient-x': 'gradient-x 15s ease infinite',
-                    },
-                    keyframes: {
-                        'gradient-x': {
-                            '0%, 100%': {
-                                'background-size': '200% 200%',
-                                'background-position': 'left center'
-                            },
-                            '50%': {
-                                'background-size': '200% 200%',
-                                'background-position': 'right center'
-                            },
-                        },
                     }
                 }
             }
         }
     </script>
     <style>
-        .fade-in-section {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-            will-change: opacity, visibility;
+        /* 社名のロゴは、日本語の表示では漢字、ほかの言語では英字にする */
+        .logo-en { display: none; }
+        html:not([lang="ja"]) .logo-ja { display: none; }
+        html:not([lang="ja"]) .logo-en { display: block; }
+        .heading {
+            font-feature-settings: "palt";
+            word-break: auto-phrase;
+            text-wrap: balance;
         }
+        p {
+            word-break: auto-phrase;
+            text-wrap: pretty;
         }
-
-        /* Custom subtle radial gradient for a sophisticated look */
-        .bg-radial {
-            background: radial-gradient(circle at top right, #E6D8C3 0%, #F4F1ED 50%);
+        .link {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.35em;
+            text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+            transition: text-decoration-color 0.2s;
         }
-        .fade-in-section.is-visible {
-            opacity: 1;
-            transform: none;
+        .link:hover {
+            text-decoration-color: currentColor;
         }
-        .glass-header {
-            background: rgba(244, 241, 237, 0.8);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(26, 28, 26, 0.05);
-        }
-        .dark .glass-header {
-            background: rgba(26, 28, 26, 0.8);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        html:not([lang="ja"]) .gwavr-reading {
+            display: none;
         }
         .header-hidden {
             transform: translateY(-100%);
         }
-        
-
-
-        /* Cinematic Text Reveal */
         .reveal-text {
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(16px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal-text.is-revealed {
             opacity: 1;
-            transform: translateY(0);
+            transform: none;
         }
-        /* Cat Dash Animation */
-        @keyframes dash {
-            0% { transform: translateY(0) scale(1, 1) skewX(-10deg); }
-            25% { transform: translateY(-12px) scale(1.05, 0.9) skewX(-18deg); }
-            50% { transform: translateY(-4px) scale(0.95, 1.05) skewX(-5deg); }
-            75% { transform: translateY(-15px) scale(1.02, 0.92) skewX(-15deg); }
-            100% { transform: translateY(0) scale(1, 1) skewX(-10deg); }
-        }
-        .animate-dash {
-            animation: dash 0.45s ease-in-out infinite;
-            transform-origin: bottom center;
-        }
-        
-        /* Global Focus Rings for Accessibility */
         :focus-visible {
             outline: 2px solid #C39A6B;
             outline-offset: 4px;
             border-radius: 2px;
         }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            #splash-screen { display: none; }
+            .reveal-text { opacity: 1; transform: none; transition: none; }
+        }
     </style>
 </head>
-<body class="bg-surface dark:bg-zunda text-zunda-light dark:text-gray-300 transition-colors duration-500 font-sans antialiased overflow-x-hidden selection:bg-kinako selection:text-white leading-relaxed tracking-tight">
+<body class="bg-surface dark:bg-zunda text-zunda-light dark:text-gray-300 font-sans antialiased overflow-x-hidden selection:bg-kinako selection:text-white leading-relaxed">
     <!-- Splash Screen -->
-    <div id="splash-screen" class="fixed inset-0 z-[9999] bg-surface dark:bg-[#1A1C1A] flex items-center justify-center transition-opacity duration-1000">
+    <div id="splash-screen" class="fixed inset-0 z-[9999] bg-surface dark:bg-zunda flex items-center justify-center transition-opacity duration-1000">
         <div class="relative flex flex-col items-center justify-center">
-            <img src="running-cat-flipbook.gif" alt="Running Cat" class="mb-4 md:mb-0 md:absolute md:end-full md:me-3 md:top-1/2 md:-translate-y-1/2 h-16 w-auto object-contain dark:invert">
-            <span class="text-2xl font-black tracking-widest text-zunda dark:text-white leading-none">真空工堂</span>
+            <img src="running-cat-flipbook.gif" alt="" class="mb-4 md:mb-0 md:absolute md:end-full md:me-3 md:top-1/2 md:-translate-y-1/2 h-16 w-auto object-contain mix-blend-multiply dark:mix-blend-screen dark:invert">
+            <div class="text-zunda dark:text-white" role="img" aria-label="真空工堂">
+                <svg viewBox="-.2 -.2 49.107 12.4" class="logo-ja h-7 w-auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.22"><g transform="translate(0 0)"><path d="M5.5 0.5L5.5 3.5"/><path d="M1.5 1.5L9.5 1.5"/><path d="M2.5 9.5L2.5 4.3Q2.5 3.5 3.3000000000000003 3.5L7.7 3.5Q8.5 3.5 8.5 4.3L8.5 9.5"/><path d="M2.5 5.5L8.5 5.5"/><path d="M2.5 7.5L8.5 7.5"/><path d="M0.5 9.5L10.5 9.5"/><path d="M3 9.5L1 11.5"/><path d="M8 9.5L10 11.5"/></g><g transform="translate(12.569 0)"><path d="M5.5 0.5L5.5 1.5"/><path d="M0.5 3.5L0.5 2.3Q0.5 1.5 1.3 1.5L9.7 1.5Q10.5 1.5 10.5 2.3L10.5 3.5"/><path d="M3.7 3.6L3.7 5.3Q3.7 6.1 2.9 6.1L0.7 6.1"/><path d="M7.3 3.6L7.3 5.3Q7.3 6.1 8.1 6.1L10.3 6.1"/><path d="M1.5 8.5L9.5 8.5"/><path d="M5.5 8.5L5.5 11.5"/><path d="M0.5 11.5L10.5 11.5"/></g><g transform="translate(25.138 0)"><path d="M1.5 1.5L9.5 1.5"/><path d="M5.5 1.5L5.5 11.5"/><path d="M0.5 11.5L10.5 11.5"/></g><g transform="translate(37.707 0)"><path d="M5.5 0.5L5.5 2.5"/><path d="M2.1 0.5L2.9 2.5"/><path d="M8.9 0.5L8.1 2.5"/><path d="M0.5 4.5L0.5 3.3Q0.5 2.5 1.3 2.5L9.7 2.5Q10.5 2.5 10.5 3.3L10.5 4.5"/><path d="M2.7 5.5Q2.7 4.7 3.5 4.7L7.500000000000001 4.7Q8.3 4.7 8.3 5.5L8.3 6.1000000000000005Q8.3 6.9 7.500000000000001 6.9L3.5 6.9Q2.7 6.9 2.7 6.1000000000000005Z"/><path d="M5.5 6.9L5.5 11.5"/><path d="M1.5 9.1L9.5 9.1"/><path d="M0.5 11.5L10.5 11.5"/></g></g></svg>
+                <svg viewBox="-.1 -.1 81.8 9.2" class="logo-en h-5 w-auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.27"><g transform="translate(0 0)"><path d="M5.4 0.6L2.1 0.6Q0.6 0.6 0.6 2.1L0.6 3Q0.6 4.5 2.1 4.5L3.9000000000000004 4.5Q5.4 4.5 5.4 6L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L0.6 8.4"/></g><g transform="translate(8.3 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.4 0.6L5.4 8.4"/><path d="M0.6 4.5L5.4 4.5"/></g><g transform="translate(16.6 0)"><path d="M0.6 0.6L0.6 8.4"/></g><g transform="translate(20.1 0)"><path d="M0.6 8.4L0.6 0.85Q0.6 0.6 0.7349165286801079 0.8104697847409684L5.4650834713198915 8.189530215259031Q5.6 8.4 5.6 8.15L5.6 0.6"/></g><g transform="translate(28.6 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(36.8 0)"><path d="M0.6 0.6L0.6 6.9Q0.6 8.4 2.1 8.4L3.9000000000000004 8.4Q5.4 8.4 5.4 6.9L5.4 0.6"/></g><g transform="translate(45.1 0)"><path d="M0.5 4.5L2.9 4.5"/></g><g transform="translate(50.8 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(59 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g><g transform="translate(67.3 0)"><path d="M.6 .6H3Q5.4 .6 5.4 3V6Q5.4 8.4 3 8.4H.6Z"/></g><g transform="translate(75.6 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g></g></svg>
+            </div>
         </div>
     </div>
-    
-    <!-- Noise Texture -->
-    <svg class="pointer-events-none fixed inset-0 z-[9998] h-full w-full opacity-[0.03] dark:opacity-[0.05]">
-        <filter id="noiseFilter">
-            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#noiseFilter)" />
-    </svg>
-    <svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
-        <filter id="logo-dark">
-            <feColorMatrix in="SourceGraphic" result="recolored" type="matrix" values="
-                0 0 0 0 1
-                0 0 0 0 1
-                0 0 0 0 1
-                -0.4 -0.4 -0.4 0 1.15" />
-            <feComposite in="recolored" in2="SourceGraphic" operator="in" />
-        </filter>
-    </svg>
 
-
-    <!-- Fixed Glassmorphism Orbs -->
-    <div id="orb-1" class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] max-w-[800px] max-h-[800px] bg-kinako/20 dark:bg-kinako/10 rounded-full blur-[120px] -z-20 pointer-events-none transition-transform duration-1000 ease-out"></div>
-    <div id="orb-2" class="fixed bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] max-w-[900px] max-h-[900px] bg-zunda/10 dark:bg-black/30 rounded-full blur-[120px] -z-20 pointer-events-none transition-transform duration-1000 ease-out delay-75"></div>
     <!-- Header -->
-    <header id="main-header" class="fixed w-full top-0 z-50 glass-header transition-transform duration-300">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <div class="flex-shrink-0">
-                    <a href="#" class="flex items-center group">
-                        <img src="logo.jpg" alt="Shinku-Kodo Logo" class="h-14 w-auto object-contain mix-blend-multiply dark:mix-blend-normal dark:[filter:url(#logo-dark)] opacity-90 group-hover:opacity-100 transition-opacity transform group-hover:scale-105 duration-300">
-                        <div class="flex flex-col ms-1.5 justify-center">
-                            <span class="text-xl font-black tracking-widest text-zunda dark:text-white dark:text-white leading-none mb-1">真空工堂</span>
-                            <span class="text-[0.65rem] font-bold tracking-[0.2em] text-kinako uppercase leading-none">Shinku-Kodo</span>
-                        </div>
-                    </a>
-                </div>
-                <div class="flex items-center space-x-2 rtl:space-x-reverse md:space-x-8 rtl:space-x-reverse">
-                    
-                    <!-- Language Switcher -->
-                    <div class="relative group hidden sm:block">
-                        <button id="lang-menu-button" class="flex items-center space-x-1 text-sm font-medium hover:text-kinako dark:text-gray-300 transition-colors focus:outline-none rtl:space-x-reverse">
-                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
-                            </svg>
-                            <span id="current-lang-label">JA</span>
-                        </button>
-                        <div class="absolute end-0 mt-2 w-32 bg-white dark:bg-[#1E201E] border border-gray-100 dark:border-white/10 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
-                            <button class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-kinako/10 transition-colors" data-lang="ja">日本語</button>
-                            <button class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-kinako/10 transition-colors" data-lang="en">English</button>
-                            <button class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-kinako/10 transition-colors" data-lang="zh">简体中文</button>
-                            <button class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-kinako/10 transition-colors" data-lang="ar">العربية</button>
-                        </div>
-                    </div>
-
+    <header id="main-header" class="fixed w-full top-0 z-50 bg-surface dark:bg-zunda border-b border-zunda/10 dark:border-white/10 transition-transform duration-300">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#" class="flex items-center flex-shrink-0" aria-label="真空工堂 Shinku-Kodo">
+                    <svg viewBox="0 0 1000 1000" class="w-10 h-10 md:w-11 md:h-11 text-zunda dark:text-white" aria-hidden="true"><mask id="logo-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><rect width="1000" height="1000" fill="#fff"/><path transform="translate(-905 -385) scale(2)" d="M150 520 C214 548 276 520 334 480 C402 436 482 434 560 405 C632 378 660 342 744 322 C762 316 778 302 798 284 L806 318 L832 296 L829 340 C842 356 838 380 854 398 C848 418 832 428 812 421 C772 408 744 424 740 456 C780 474 834 456 880 494 C884 510 872 516 858 508 C800 494 750 530 692 527 C676 524 670 514 662 503 C612 545 560 542 512 547 C462 556 452 612 398 634 C350 652 326 650 304 688 L280 730 L220 730 C244 700 262 654 288 616 C338 594 346 546 358 502 C290 556 216 584 148 544 C138 536 140 518 150 520Z"/></mask><rect width="1000" height="1000" rx="180" fill="currentColor" mask="url(#logo-mark)"/></svg>
+                    <span class="ms-2.5 text-zunda dark:text-white">
+                        <svg viewBox="63 0 107.532 51" class="logo-ja h-10 md:h-11 w-auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(64 3.95) scale(2.167)" stroke-width="1.22"><g transform="translate(0 0)"><path d="M5.5 0.5L5.5 3.5"/><path d="M1.5 1.5L9.5 1.5"/><path d="M2.5 9.5L2.5 4.3Q2.5 3.5 3.3000000000000003 3.5L7.7 3.5Q8.5 3.5 8.5 4.3L8.5 9.5"/><path d="M2.5 5.5L8.5 5.5"/><path d="M2.5 7.5L8.5 7.5"/><path d="M0.5 9.5L10.5 9.5"/><path d="M3 9.5L1 11.5"/><path d="M8 9.5L10 11.5"/></g><g transform="translate(12.569 0)"><path d="M5.5 0.5L5.5 1.5"/><path d="M0.5 3.5L0.5 2.3Q0.5 1.5 1.3 1.5L9.7 1.5Q10.5 1.5 10.5 2.3L10.5 3.5"/><path d="M3.7 3.6L3.7 5.3Q3.7 6.1 2.9 6.1L0.7 6.1"/><path d="M7.3 3.6L7.3 5.3Q7.3 6.1 8.1 6.1L10.3 6.1"/><path d="M1.5 8.5L9.5 8.5"/><path d="M5.5 8.5L5.5 11.5"/><path d="M0.5 11.5L10.5 11.5"/></g><g transform="translate(25.138 0)"><path d="M1.5 1.5L9.5 1.5"/><path d="M5.5 1.5L5.5 11.5"/><path d="M0.5 11.5L10.5 11.5"/></g><g transform="translate(37.707 0)"><path d="M5.5 0.5L5.5 2.5"/><path d="M2.1 0.5L2.9 2.5"/><path d="M8.9 0.5L8.1 2.5"/><path d="M0.5 4.5L0.5 3.3Q0.5 2.5 1.3 2.5L9.7 2.5Q10.5 2.5 10.5 3.3L10.5 4.5"/><path d="M2.7 5.5Q2.7 4.7 3.5 4.7L7.500000000000001 4.7Q8.3 4.7 8.3 5.5L8.3 6.1000000000000005Q8.3 6.9 7.500000000000001 6.9L3.5 6.9Q2.7 6.9 2.7 6.1000000000000005Z"/><path d="M5.5 6.9L5.5 11.5"/><path d="M1.5 9.1L9.5 9.1"/><path d="M0.5 11.5L10.5 11.5"/></g></g><g transform="translate(64 38.45) scale(0.956)" stroke-width="1.32"><g transform="translate(0 0)"><path d="M5.4 0.6L2.1 0.6Q0.6 0.6 0.6 2.1L0.6 3Q0.6 4.5 2.1 4.5L3.9000000000000004 4.5Q5.4 4.5 5.4 6L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L0.6 8.4"/></g><g transform="translate(9.2 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.4 0.6L5.4 8.4"/><path d="M0.6 4.5L5.4 4.5"/></g><g transform="translate(18.4 0)"><path d="M0.6 0.6L0.6 8.4"/></g><g transform="translate(22.8 0)"><path d="M0.6 8.4L0.6 0.85Q0.6 0.6 0.7349165286801079 0.8104697847409684L5.4650834713198915 8.189530215259031Q5.6 8.4 5.6 8.15L5.6 0.6"/></g><g transform="translate(32.2 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(41.3 0)"><path d="M0.6 0.6L0.6 6.9Q0.6 8.4 2.1 8.4L3.9000000000000004 8.4Q5.4 8.4 5.4 6.9L5.4 0.6"/></g><g transform="translate(50.5 0)"><path d="M0.5 4.5L2.9 4.5"/></g><g transform="translate(57.1 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(66.2 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g><g transform="translate(75.4 0)"><path d="M.6 .6H3Q5.4 .6 5.4 3V6Q5.4 8.4 3 8.4H.6Z"/></g><g transform="translate(84.6 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g></g></svg>
+                        <svg viewBox="63 0 192.4 51" class="logo-en h-10 md:h-11 w-auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(64 15) scale(2.333)" stroke-width="1.27"><g transform="translate(0 0)"><path d="M5.4 0.6L2.1 0.6Q0.6 0.6 0.6 2.1L0.6 3Q0.6 4.5 2.1 4.5L3.9000000000000004 4.5Q5.4 4.5 5.4 6L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L0.6 8.4"/></g><g transform="translate(8.3 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.4 0.6L5.4 8.4"/><path d="M0.6 4.5L5.4 4.5"/></g><g transform="translate(16.6 0)"><path d="M0.6 0.6L0.6 8.4"/></g><g transform="translate(20.1 0)"><path d="M0.6 8.4L0.6 0.85Q0.6 0.6 0.7349165286801079 0.8104697847409684L5.4650834713198915 8.189530215259031Q5.6 8.4 5.6 8.15L5.6 0.6"/></g><g transform="translate(28.6 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(36.8 0)"><path d="M0.6 0.6L0.6 6.9Q0.6 8.4 2.1 8.4L3.9000000000000004 8.4Q5.4 8.4 5.4 6.9L5.4 0.6"/></g><g transform="translate(45.1 0)"><path d="M0.5 4.5L2.9 4.5"/></g><g transform="translate(50.8 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(59 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g><g transform="translate(67.3 0)"><path d="M.6 .6H3Q5.4 .6 5.4 3V6Q5.4 8.4 3 8.4H.6Z"/></g><g transform="translate(75.6 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g></g></svg>
+                    </span>
+                </a>
+                <div class="flex items-center gap-2 md:gap-8">
                     <nav class="hidden md:block">
-                        <ul class="flex items-center space-x-8 rtl:space-x-reverse">
-                            <li><a href="#about" class="text-sm font-medium hover:text-kinako dark:text-gray-300 dark:hover:text-kinako transition-colors">About</a></li>
-                            <li><a href="#business" class="text-sm font-medium hover:text-kinako dark:text-gray-300 dark:hover:text-kinako transition-colors">Business</a></li>
-                            <li><a href="#studio" class="text-sm font-medium hover:text-kinako dark:text-gray-300 dark:hover:text-kinako transition-colors">Studio</a></li>
-                            <li><a href="#contact" class="text-sm font-medium hover:text-kinako dark:text-gray-300 dark:hover:text-kinako transition-colors">Contact</a></li>
+                        <ul class="flex items-center gap-8 text-sm font-medium">
+                            <li><a href="#business" data-i18n="nav-business" class="hover:text-kinako-dark dark:hover:text-kinako transition-colors">開発実績</a></li>
+                            <li><a href="#about" data-i18n="nav-about" class="hover:text-kinako-dark dark:hover:text-kinako transition-colors">概要</a></li>
+                            <li><a href="#studio" data-i18n="nav-studio" class="hover:text-kinako-dark dark:hover:text-kinako transition-colors">事業者情報</a></li>
+                            <li><a href="#contact" data-i18n="nav-contact" class="hover:text-kinako-dark dark:hover:text-kinako transition-colors">お問い合わせ</a></li>
                         </ul>
                     </nav>
-                    
-                    <div class="flex items-center space-x-2 rtl:space-x-reverse">
-                        <button id="theme-toggle" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white dark:bg-[#1E201E]/10 transition-colors focus:outline-none" aria-label="Toggle Dark Mode">
-                            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-zunda dark:text-white" fill="currentColor" viewBox="0 0 20 20">
+
+                    <div class="flex items-center gap-2">
+                        <!-- Language Switcher -->
+                        <div class="relative group hidden sm:block">
+                            <button id="lang-menu-button" aria-label="Language" aria-haspopup="true" class="flex items-center p-2 text-sm font-medium hover:text-kinako-dark dark:hover:text-kinako transition-colors">
+                                <span id="current-lang-label">JA</span>
+                            </button>
+                            <div class="absolute end-0 top-full w-32 bg-white dark:bg-[#242624] border border-zunda/10 dark:border-white/10 rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 py-1 z-50">
+                                <button class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-kinako/10" data-lang="ja" lang="ja">日本語</button>
+                                <button class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-kinako/10" data-lang="en" lang="en">English</button>
+                                <button class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-kinako/10" data-lang="zh" lang="zh-Hans">简体中文</button>
+                                <button class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-kinako/10" data-lang="ar" lang="ar">العربية</button>
+                            </div>
+                        </div>
+                        <button id="theme-toggle" class="p-2 text-zunda dark:text-white hover:text-kinako-dark dark:hover:text-kinako transition-colors" aria-label="Toggle Dark Mode">
+                            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                 <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
                             </svg>
-                            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-kinako" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                             </svg>
                         </button>
-
-                        <!-- Mobile Menu Button -->
-                        <button id="mobile-menu-button" class="md:hidden p-2 text-zunda dark:text-white dark:text-white hover:text-kinako transition-colors focus:outline-none" aria-label="Toggle menu">
-                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        <button id="mobile-menu-button" class="md:hidden p-2 -me-2 text-zunda dark:text-white" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
                         </button>
                     </div>
@@ -233,301 +178,131 @@
             </div>
         </div>
         <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-surface dark:bg-zunda/95 dark:bg-zunda/95 backdrop-blur-xl border-b border-gray-100 dark:border-white/5 dark:border-white/10 absolute w-full start-0 shadow-lg top-20">
-            <ul class="flex flex-col px-6 py-4 space-y-4">
-                <li><a href="#about" class="mobile-link text-base font-bold dark:text-white hover:text-kinako transition-colors block">About</a></li>
-                <li><a href="#business" class="mobile-link text-base font-bold dark:text-white hover:text-kinako transition-colors block">Business</a></li>
-                <li><a href="#studio" class="mobile-link text-base font-bold dark:text-white hover:text-kinako transition-colors block">Studio</a></li>
-                <li><a href="#contact" class="mobile-link text-base font-bold dark:text-white hover:text-kinako transition-colors block">Contact</a></li>
+        <div id="mobile-menu" class="hidden md:hidden bg-surface dark:bg-zunda border-b border-zunda/10 dark:border-white/10 absolute w-full start-0 top-full">
+            <ul class="flex flex-col px-6 py-4 text-base font-medium text-zunda dark:text-white">
+                <li><a href="#business" data-i18n="nav-business" class="mobile-link block py-2.5">開発実績</a></li>
+                <li><a href="#about" data-i18n="nav-about" class="mobile-link block py-2.5">概要</a></li>
+                <li><a href="#studio" data-i18n="nav-studio" class="mobile-link block py-2.5">事業者情報</a></li>
+                <li><a href="#contact" data-i18n="nav-contact" class="mobile-link block py-2.5">お問い合わせ</a></li>
             </ul>
             <!-- Language Switcher (Mobile) -->
-            <div class="sm:hidden flex flex-wrap gap-1 mx-6 py-3 border-t border-gray-100 dark:border-white/10">
-                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white rounded-lg hover:bg-kinako/10 transition-colors" data-lang="ja" lang="ja">日本語</button>
-                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white rounded-lg hover:bg-kinako/10 transition-colors" data-lang="en" lang="en">English</button>
-                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white rounded-lg hover:bg-kinako/10 transition-colors" data-lang="zh" lang="zh-Hans">简体中文</button>
-                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white rounded-lg hover:bg-kinako/10 transition-colors" data-lang="ar" lang="ar">العربية</button>
+            <div class="sm:hidden flex flex-wrap gap-1 mx-6 py-3 border-t border-zunda/10 dark:border-white/10">
+                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white" data-lang="ja" lang="ja">日本語</button>
+                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white" data-lang="en" lang="en">English</button>
+                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white" data-lang="zh" lang="zh-Hans">简体中文</button>
+                <button class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white" data-lang="ar" lang="ar">العربية</button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center min-h-[80vh]">
-        <!-- Decorative Background -->
-        <div class="absolute inset-0 -z-10 bg-gradient-to-br from-orange-50 via-white to-stone-100 dark:from-zunda dark:via-[#1A1C1A] dark:to-black animate-gradient-x transition-colors duration-1000"></div>
-        <div class="absolute top-0 start-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-kinako/10 rounded-full blur-3xl -z-10"></div>
-        
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative w-full">
-            <div class="text-center max-w-3xl mx-auto fade-in-section is-visible">
-                <h1 class="text-[length:clamp(1.25rem,7.2vw,1.875rem)] md:text-5xl lg:text-6xl font-extrabold text-zunda dark:text-white dark:text-white tracking-tight leading-tight mb-6">
-                    <span class="block mb-2 md:mb-4 reveal-text" data-i18n="hero-line1">あふれる衝動を、</span>
-                    <span class="block text-kinako reveal-text" style="transition-delay: 200ms;">
-                        <span data-i18n="hero-line2">洗練されたプロダクトに。</span>
-                    </span>
-                </h1>
-                <p class="mt-4 text-lg md:text-xl mb-10 leading-relaxed">
-                    <span data-i18n="hero-desc">真空工堂（Digital Studio Shinku-Kodo）は、テクノロジーとアイデアの力で新しい価値を創造する、パーソナル・ソフトウェア開発スタジオです。</span>
-                </p>
-                <a href="#about" class="magnetic-btn inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-zunda dark:bg-white dark:bg-[#1E201E] dark:text-zunda dark:text-white hover:bg-black dark:hover:bg-gray-200 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                    <span data-i18n="discover-more">Discover More</span>
-                </a>
+    <main class="max-w-6xl mx-auto px-6 lg:px-8">
+        <!-- Hero -->
+        <section class="pt-36 md:pt-52 pb-20 md:pb-32">
+            <h1 class="heading text-[length:clamp(1.25rem,7.2vw,4.5rem)] font-bold text-zunda dark:text-white leading-[1.35]">
+                <span class="block reveal-text" data-i18n="hero-line1">あふれる衝動を、</span>
+                <span class="block reveal-text text-kinako-dark dark:text-kinako" style="transition-delay: 150ms;" data-i18n="hero-line2">洗練されたプロダクトに。</span>
+            </h1>
+            <p class="mt-8 md:mt-10 max-w-xl text-base md:text-lg leading-loose" data-i18n="hero-desc">真空工堂は、個人開発から生まれたソフトウェア開発スタジオです。Webサービスとモバイルアプリを、企画から公開後の運用まで手がけています。</p>
+            <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+                <a href="#contact" class="inline-flex items-center px-7 py-3 rounded-full font-medium text-white bg-zunda dark:bg-white dark:text-zunda hover:bg-black dark:hover:bg-gray-200 transition-colors" data-i18n="hero-cta-contact">開発を相談する</a>
+                <a href="#business" class="link font-medium text-zunda dark:text-white" data-i18n="discover-more">開発実績を見る</a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-24 bg-white dark:bg-[#1E201E] relative">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-16 fade-in-section">
-                <h2 class="text-sm font-bold text-kinako tracking-widest uppercase mb-2">About Us</h2>
-                <h3 class="text-3xl font-bold text-zunda dark:text-white" data-i18n="about-title">組織概要</h3>
+        <!-- Business -->
+        <section id="business" class="scroll-mt-16 border-t border-zunda/15 dark:border-white/15 pt-10 md:pt-14 pb-20 md:pb-32">
+            <div class="grid md:grid-cols-12 gap-x-10 gap-y-3 mb-12 md:mb-16">
+                <h2 class="heading md:col-span-4 text-2xl font-bold text-zunda dark:text-white" data-i18n="business-title">開発実績</h2>
+                <p class="md:col-span-8" data-i18n="business-desc">企画から運用まで、すべて自社で手がけているプロダクトです。</p>
             </div>
-            
-            <div class="max-w-4xl mx-auto text-center fade-in-section">
-                <p class="text-lg leading-relaxed mb-8">
-                    <span data-i18n="about-desc">Digital Studio Shinku-Kodo は、個人開発から生まれたソフトウェア開発スタジオです。<br>最新のAI（LLM）技術や、React Native、Next.js、Supabaseといったモダンなフロントエンド・バックエンド技術を積極的に採用し、社会の多様なニーズに柔軟かつ迅速に応えるプロダクトを生み出しています。</span>
-                </p>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 opacity-80 hover:opacity-100 transition-all duration-500">
-                    <!-- React Native -->
-                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-[#1E201E]/50 backdrop-blur-sm rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
-                        <svg class="w-12 h-12 text-[#61DAFB] mb-3" viewBox="-11.5 -10.23174 23 20.46348" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="0" cy="0" r="2.05" fill="currentColor"/>
-                            <g stroke="currentColor" stroke-width="1" fill="none">
-                                <ellipse rx="11" ry="4.2"/>
-                                <ellipse rx="11" ry="4.2" transform="rotate(60)"/>
-                                <ellipse rx="11" ry="4.2" transform="rotate(120)"/>
-                            </g>
-                        </svg>
-                        <span class="text-sm font-bold text-zunda dark:text-white">React Native</span>
+            <div class="space-y-14 md:space-y-16">
+                <article class="grid md:grid-cols-12 gap-x-10 gap-y-5">
+                    <div class="md:col-span-4 flex items-center md:items-start gap-4">
+                        <img src="gwavr_official_icon.png" alt="" width="64" height="64" loading="lazy" class="w-16 h-16 rounded-2xl bg-white border border-zunda/10 dark:border-transparent">
+                        <h3 class="heading md:mt-3.5 text-2xl font-bold text-zunda dark:text-white">GWAVR<span class="gwavr-reading ms-3 text-sm font-medium text-zunda-light dark:text-gray-400">グアバー</span></h3>
                     </div>
-                    <!-- Next.js -->
-                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-[#1E201E]/50 backdrop-blur-sm rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
-                        <!-- Light Mode Logo -->
-                        <svg class="w-12 h-12 mb-3 dark:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 100 100">
-                            <mask id="next-js__a-light" width="100" height="100" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><circle cx="50" cy="50" r="50" fill="black" style="fill:black;fill-opacity:1;"/></mask>
-                            <g mask="url(#next-js__a-light)">
-                                <circle cx="50" cy="50" r="48.335" fill="black" stroke="black" stroke-width="3.33" style="fill:black;fill-opacity:1;stroke:black;stroke-opacity:1;"/>
-                                <path fill="url(#next-js__b-light)" d="M83.06 87.51 38.41 30H30v39.98h6.73V38.55l41.05 53.03a50 50 0 0 0 5.28-4.07"/>
-                                <rect width="6.667" height="40" x="63.889" y="30" fill="url(#next-js__c-light)"/>
-                            </g>
-                            <defs>
-                                <linearGradient id="next-js__b-light" x1="60.556" x2="80.278" y1="64.722" y2="89.167" gradientUnits="userSpaceOnUse"><stop stop-color="white" style="stop-color:white;stop-opacity:1;"/><stop offset=".604" stop-color="white" stop-opacity="0" style="stop-color:white;stop-opacity:0;"/><stop offset="1" stop-color="white" stop-opacity="0" style="stop-color:white;stop-opacity:0;"/></linearGradient>
-                                <linearGradient id="next-js__c-light" x1="67.222" x2="67.111" y1="30" y2="59.375" gradientUnits="userSpaceOnUse"><stop stop-color="white" style="stop-color:white;stop-opacity:1;"/><stop offset="1" stop-color="white" stop-opacity="0" style="stop-color:white;stop-opacity:0;"/></linearGradient>
-                            </defs>
-                        </svg>
-                        <!-- Dark Mode Logo -->
-                        <svg class="w-12 h-12 mb-3 hidden dark:block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 100 100">
-                            <mask id="next-js__a-dark" width="100" height="100" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><circle cx="50" cy="50" r="50" fill="black" style="fill:black;fill-opacity:1;"/></mask>
-                            <g mask="url(#next-js__a-dark)">
-                                <circle cx="50" cy="50" r="48.335" fill="white" stroke="white" stroke-width="3.33" style="fill:white;fill-opacity:1;stroke:white;stroke-opacity:1;"/>
-                                <path fill="url(#next-js__b-dark)" d="M83.06 87.51 38.41 30H30v39.98h6.73V38.55l41.05 53.03a50 50 0 0 0 5.28-4.07"/>
-                                <rect width="6.667" height="40" x="63.889" y="30" fill="url(#next-js__c-dark)"/>
-                            </g>
-                            <defs>
-                                <linearGradient id="next-js__b-dark" x1="60.556" x2="80.278" y1="64.722" y2="89.167" gradientUnits="userSpaceOnUse"><stop stop-color="black" style="stop-color:black;stop-opacity:1;"/><stop offset=".604" stop-color="black" stop-opacity="0" style="stop-color:black;stop-opacity:0;"/><stop offset="1" stop-color="black" stop-opacity="0" style="stop-color:black;stop-opacity:0;"/></linearGradient>
-                                <linearGradient id="next-js__c-dark" x1="67.222" x2="67.111" y1="30" y2="59.375" gradientUnits="userSpaceOnUse"><stop stop-color="black" style="stop-color:black;stop-opacity:1;"/><stop offset="1" stop-color="black" stop-opacity="0" style="stop-color:black;stop-opacity:0;"/></linearGradient>
-                            </defs>
-                        </svg>
-                        <span class="text-sm font-bold text-zunda dark:text-white">Next.js</span>
+                    <div class="md:col-span-8">
+                        <p class="max-w-2xl mb-4 leading-loose" data-i18n="gwavr-desc">クィアなクリエイターのPodcastやブログを集めたメディアです。コンセプトは「Voice of Queers」。100番組以上の配信をAIで文字起こしし、「あの話をしていた回」を探せる仕組みもつくっています。</p>
+                        <a href="https://www.gwavr.com" target="_blank" rel="noopener noreferrer" class="link font-medium text-kinako-dark dark:text-kinako" data-i18n="gwavr-link">gwavr.com を見る</a>
                     </div>
-                    <!-- Supabase -->
-                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-[#1E201E]/50 backdrop-blur-sm rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
-                        <svg class="w-12 h-12 text-[#3ECF8E] mb-3" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M11.9996 1L12.0001 10.6666L23.9996 10.6666L11.9996 23L11.9991 13.3333L-0.000377655 13.3333L11.9996 1Z" fill="currentColor"/>
-                        </svg>
-                        <span class="text-sm font-bold text-zunda dark:text-white">Supabase</span>
+                </article>
+                <article class="grid md:grid-cols-12 gap-x-10 gap-y-5">
+                    <div class="md:col-span-4 flex items-center md:items-start gap-4">
+                        <img src="rootna_official_icon.png" alt="" width="64" height="64" loading="lazy" class="w-16 h-16 rounded-2xl">
+                        <h3 class="heading md:mt-3.5 text-2xl font-bold text-zunda dark:text-white">Rootna</h3>
                     </div>
-                    <!-- Gen AI -->
-                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-[#1E201E]/50 backdrop-blur-sm rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
-                        <svg class="w-12 h-12 text-kinako mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                        </svg>
-                        <span class="text-sm font-bold text-zunda dark:text-white">Gen AI (LLMs)</span>
+                    <div class="md:col-span-8">
+                        <p class="max-w-2xl mb-4 leading-loose" data-i18n="rootna-desc">アラビア語の「語根（Root）」から、単語のつながりをたどれる語彙学習Webアプリです。紙の辞書では見えにくい派生語の広がりを、AIを使って整理しています。</p>
+                        <a href="https://rootna.net" target="_blank" rel="noopener noreferrer" class="link font-medium text-kinako-dark dark:text-kinako" data-i18n="rootna-link">rootna.net を見る</a>
                     </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="scroll-mt-16 grid md:grid-cols-12 gap-x-10 gap-y-6 border-t border-zunda/15 dark:border-white/15 pt-10 md:pt-14 pb-20 md:pb-32">
+            <h2 class="heading md:col-span-4 text-2xl font-bold text-zunda dark:text-white" data-i18n="about-title">真空工堂について</h2>
+            <div class="md:col-span-8">
+                <p class="max-w-2xl md:text-lg leading-loose md:leading-loose" data-i18n="about-desc">自社のサービスを企画から手がけ、開発と運営を続けています。外部からの開発のご依頼も、同じやり方でお受けしています。<br>ご相談から設計、実装、公開後の運用まで、開発者が直接担当します。</p>
+                <h3 class="mt-12 mb-4 text-sm font-bold text-zunda dark:text-white" data-i18n="tech-label">対応できること</h3>
+                <ul class="space-y-2">
+                    <li data-i18n="cap-web">Webサービスの開発</li>
+                    <li data-i18n="cap-app">iOS / Androidアプリの開発</li>
+                    <li data-i18n="cap-ai">AI（LLM）を使った機能の開発</li>
+                    <li data-i18n="cap-design">企画とUI設計</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Studio -->
+        <section id="studio" class="scroll-mt-16 grid md:grid-cols-12 gap-x-10 gap-y-6 border-t border-zunda/15 dark:border-white/15 pt-10 md:pt-14 pb-20 md:pb-32">
+            <h2 class="heading md:col-span-4 text-2xl font-bold text-zunda dark:text-white" data-i18n="studio-title">事業者情報</h2>
+            <dl class="md:col-span-8 space-y-5 md:space-y-4">
+                <div class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
+                    <dt class="text-sm leading-relaxed sm:leading-7 text-zunda-light dark:text-gray-400" data-i18n="studio-name-label">屋号</dt>
+                    <dd class="leading-7 text-zunda dark:text-white" data-i18n="studio-name-value">真空工堂（Digital Studio Shinku-Kodo）</dd>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Business Section -->
-    <section id="business" class="py-24 bg-surface dark:bg-zunda relative">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-16 fade-in-section">
-                <h2 class="text-sm font-bold text-kinako tracking-widest uppercase mb-2">Business & Projects</h2>
-                <h3 class="text-3xl font-bold text-zunda dark:text-white" data-i18n="business-title">事業内容・プロジェクト</h3>
-                <p class="mt-4" data-i18n="business-desc">モバイルアプリケーションおよびWebサービスの企画・開発・運営を行っています。</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-                <!-- Project 1: GWAVR -->
-                <div class="group relative fade-in-section tilt-card" style="will-change: transform;">
-                    <!-- Glow Effect Background -->
-                    <div class="absolute -inset-0.5 bg-gradient-to-r from-kinako-light to-kinako rounded-2xl blur opacity-0 group-hover:opacity-30 transition duration-500"></div>
-                    
-                    <div class="relative bg-white dark:bg-[#1E201E]/80 backdrop-blur-sm rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 dark:border-white/5 group-hover:border-kinako/30 h-full flex flex-col transform group-hover:-translate-y-2">
-                        <div class="w-16 h-16 bg-stone-100 dark:bg-black/50 rounded-2xl flex items-center justify-center mb-6 overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-300">
-                            <img src="gwavr_official_icon.png" alt="GWAVR Icon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                        </div>
-                        <h4 class="text-2xl font-bold text-zunda dark:text-white mb-3">GWAVR（グアバー）</h4>
-                        <p class="leading-relaxed mb-6 flex-grow">
-                            <span data-i18n="gwavr-desc">"Voice of Queers"をコンセプトに、クィアなクリエイターの声を可視化するPodcastキュレーションメディア。100番組以上の配信をAIによる自動文字起こし・意味づけ技術で解析し、「あの話題について話していた回」をピンポイントで見つけ出せる新しい音声探索体験も提供しています。</span>
-                        </p>
-                        <a href="https://www.gwavr.com" target="_blank" rel="noopener noreferrer" class="text-kinako font-medium hover:text-kinako-dark inline-flex items-center transition-colors">
-                            <span data-i18n="gwavr-link">gwavr.com を見る</span>
-                            <svg class="w-4 h-4 ms-1 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                        </a>
-                    </div>
+                <div class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
+                    <dt class="text-sm leading-relaxed sm:leading-7 text-zunda-light dark:text-gray-400" data-i18n="studio-address-label">所在地</dt>
+                    <dd class="leading-7 text-zunda dark:text-white" data-i18n="studio-address-value">〒060-0004<br>北海道札幌市中央区北4条西6-1-3</dd>
                 </div>
-
-                <!-- Project 2: Rootna -->
-                <div class="group relative fade-in-section tilt-card" style="will-change: transform;">
-                    <!-- Glow Effect Background -->
-                    <div class="absolute -inset-0.5 bg-gradient-to-r from-kinako-light to-kinako rounded-2xl blur opacity-0 group-hover:opacity-30 transition duration-500"></div>
-                    
-                    <div class="relative bg-white dark:bg-[#1E201E]/80 backdrop-blur-sm rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 dark:border-white/5 group-hover:border-kinako/30 h-full flex flex-col transform group-hover:-translate-y-2">
-                        <div class="w-16 h-16 bg-stone-100 dark:bg-black/50 rounded-2xl flex items-center justify-center mb-6 overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-300">
-                            <img src="rootna_official_icon.png" alt="Rootna Icon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                        </div>
-                        <h4 class="text-2xl font-bold text-zunda dark:text-white mb-3">Rootna</h4>
-                        <p class="leading-relaxed mb-6 flex-grow">
-                            <span data-i18n="rootna-desc">アラビア語特有の「語根（Root）」システムに着目した、AI駆動型の語彙学習・探索Webアプリケーション。単語から語根を特定し、派生語のネットワークを効率的に学べる機能を最新のAI（Gemini）とモダンインフラで構築・運用しています。</span>
-                        </p>
-                        <a href="https://rootna.net" target="_blank" rel="noopener noreferrer" class="text-kinako font-medium hover:text-kinako-dark inline-flex items-center transition-colors">
-                            <span data-i18n="rootna-link">rootna.net を見る</span>
-                            <svg class="w-4 h-4 ms-1 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                        </a>
-                    </div>
+                <div class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
+                    <dt class="text-sm leading-relaxed sm:leading-7 text-zunda-light dark:text-gray-400" data-i18n="studio-founded-label">設立</dt>
+                    <dd class="leading-7 text-zunda dark:text-white" data-i18n="studio-founded-value">2026年3月</dd>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Studio Section -->
-    <section id="studio" class="py-24 bg-white dark:bg-[#1E201E] relative">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-16 fade-in-section">
-                <h2 class="text-sm font-bold text-kinako tracking-widest uppercase mb-2">Studio Info</h2>
-                <h3 class="text-3xl font-bold text-zunda dark:text-white" data-i18n="studio-title">事業者情報</h3>
-            </div>
-
-            <div class="max-w-3xl mx-auto bg-surface dark:bg-zunda rounded-2xl p-8 md:p-12 border border-gray-100 dark:border-white/5 fade-in-section shadow-sm">
-                <dl class="divide-y divide-gray-200">
-                    <div class="py-5 grid grid-cols-3 gap-4">
-                        <dt class="text-sm font-medium flex items-center text-gray-500 dark:text-gray-400">
-                            <svg class="w-4 h-4 me-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2-2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
-                            <span data-i18n="studio-name-label">屋号</span>
-                        </dt>
-                        <dd class="text-sm text-zunda dark:text-white col-span-2 font-medium" data-i18n="studio-name-value">真空工堂（Digital Studio Shinku-Kodo）</dd>
-                    </div>
-                    <div class="py-5 grid grid-cols-3 gap-4">
-                        <dt class="text-sm font-medium flex items-center text-gray-500 dark:text-gray-400">
-                            <svg class="w-4 h-4 me-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                            <span data-i18n="studio-address-label">所在地</span>
-                        </dt>
-                        <dd class="text-sm text-zunda dark:text-white col-span-2"><span data-i18n="studio-address-value">〒060-0004<br>北海道札幌市中央区北4条西6-1-3</span></dd>
-                    </div>
-                    <div class="py-5 grid grid-cols-3 gap-4">
-                        <dt class="text-sm font-medium flex items-center text-gray-500 dark:text-gray-400">
-                            <svg class="w-4 h-4 me-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                            <span data-i18n="studio-founded-label">設立</span>
-                        </dt>
-                        <dd class="text-sm text-zunda dark:text-white col-span-2"><span data-i18n="studio-founded-value">2026年3月</span></dd>
-                    </div>
-                    <div class="py-5 grid grid-cols-3 gap-4">
-                        <dt class="text-sm font-medium flex items-center text-gray-500 dark:text-gray-400">
-                            <svg class="w-4 h-4 me-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                            <span data-i18n="studio-business-label">事業内容</span>
-                        </dt>
-                        <dd class="text-sm text-zunda dark:text-white col-span-2"><span data-i18n="studio-business-value">モバイルアプリケーションおよびWebサービスの企画・開発・運営</span></dd>
-                    </div>
-                </dl>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 bg-surface dark:bg-zunda relative">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-12 fade-in-section">
-                <h2 class="text-sm font-bold text-kinako tracking-widest uppercase mb-2">Contact Us</h2>
-                <h3 class="text-3xl font-bold text-zunda dark:text-white" data-i18n="contact-title">お問い合わせ</h3>
-                <p class="mt-4" data-i18n="contact-desc">事業に関するお問い合わせやご相談は、以下のメールよりお願いいたします。</p>
-            </div>
-
-            <div class="max-w-2xl mx-auto fade-in-section text-center">
-                <div class="bg-white dark:bg-[#1E201E]/80 backdrop-blur-md rounded-3xl p-10 md:p-16 shadow-lg border border-kinako/20 relative overflow-hidden group">
-                    <!-- Decorative element -->
-                    <div class="absolute top-0 end-0 w-32 h-32 bg-kinako/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-kinako/20 transition-colors duration-500"></div>
-                    
-                    <svg class="w-12 h-12 text-kinako mx-auto mb-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.909A2.25 2.25 0 0 1 2.25 8.993V6.75" />
-                    </svg>
-                    <h4 class="text-2xl font-bold text-zunda dark:text-white mb-4" data-i18n="contact-card-title">お気軽にご連絡ください</h4>
-                    <p class="text-gray-500 dark:text-gray-400 mb-8 leading-relaxed">
-                        <span data-i18n="contact-card-desc">プロジェクトのご相談、協業のお問い合わせなど、メールにて受け付けております。通常、2〜3営業日以内にご返信いたします。</span>
-                    </p>
-                    <a href="mailto:info@shinkukodo.com" class="magnetic-btn inline-flex items-center justify-center px-10 py-4 border border-transparent text-lg font-bold rounded-full text-white bg-kinako hover:bg-kinako-dark shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                        <span data-i18n="contact-btn">お問い合わせはこちら</span>
-                        <svg class="w-5 h-5 ms-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                    </a>
+                <div class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
+                    <dt class="text-sm leading-relaxed sm:leading-7 text-zunda-light dark:text-gray-400" data-i18n="studio-business-label">事業内容</dt>
+                    <dd class="leading-7 text-zunda dark:text-white" data-i18n="studio-business-value">モバイルアプリケーションおよびWebサービスの企画・開発・運営</dd>
                 </div>
+                <div class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
+                    <dt class="text-sm leading-relaxed sm:leading-7 text-zunda-light dark:text-gray-400">X</dt>
+                    <dd class="leading-7 text-zunda dark:text-white"><a href="https://x.com/ryotheriot" target="_blank" rel="noopener noreferrer" class="link" dir="ltr">@ryotheriot</a></dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="scroll-mt-16 grid md:grid-cols-12 gap-x-10 gap-y-6 border-t border-zunda/15 dark:border-white/15 pt-10 md:pt-14 pb-24 md:pb-40">
+            <h2 class="heading md:col-span-4 text-2xl font-bold text-zunda dark:text-white" data-i18n="contact-title">お問い合わせ</h2>
+            <div class="md:col-span-8">
+                <p class="max-w-2xl leading-loose" data-i18n="contact-card-desc">新しいサービスの立ち上げ、アプリの開発、AI機能の追加など、内容が固まっていない段階でもご相談いただけます。通常、2〜3営業日以内にお返事します。</p>
+                <!-- お問い合わせ用の Google フォーム -->
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSde3TtI-mnLwc7NY_RBgc-FOOxHeX1v97trWpxfikStAk3AfA/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center mt-8 px-7 py-3 rounded-full font-medium text-white bg-zunda dark:bg-white dark:text-zunda hover:bg-black dark:hover:bg-gray-200 transition-colors" data-i18n="contact-btn">フォームを開く</a>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-white dark:bg-[#1E201E] border-t border-gray-100 dark:border-white/5 pt-16 pb-8">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 mb-12">
-                <!-- Branding & Statement -->
-                <div class="md:col-span-5 lg:col-span-4">
-                    <a href="#" class="flex items-center mb-6 group inline-flex">
-                        <img src="logo.jpg" alt="Shinku-Kodo Logo" class="h-10 w-auto object-contain mix-blend-multiply dark:mix-blend-normal dark:[filter:url(#logo-dark)] opacity-80 group-hover:opacity-100 transition-opacity">
-                        <div class="flex flex-col ms-1.5 justify-center">
-                            <span class="text-lg font-black tracking-widest text-zunda dark:text-white dark:text-white leading-none mb-1">真空工堂</span>
-                            <span class="text-[0.55rem] font-bold tracking-[0.2em] text-kinako uppercase leading-none">Shinku-Kodo</span>
-                        </div>
-                    </a>
-                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
-                        <span data-i18n="hero-line1">あふれる衝動を、</span><br>
-                        <span data-i18n="hero-line2">洗練されたプロダクトに。</span>
-                    </p>
-                </div>
-                
-                <!-- Quick Links -->
-                <div class="md:col-span-7 lg:col-span-8 flex flex-col sm:flex-row justify-between md:justify-end md:gap-24">
-                    <div class="mb-8 sm:mb-0">
-                        <h4 class="text-sm font-bold text-zunda dark:text-white mb-4 tracking-wider" data-i18n="footer-pages">PAGES</h4>
-                        <ul class="space-y-3">
-                            <li><a href="#about" class="text-sm text-gray-500 dark:text-gray-400 hover:text-kinako transition-colors">About Us</a></li>
-                            <li><a href="#business" class="text-sm text-gray-500 dark:text-gray-400 hover:text-kinako transition-colors">Business</a></li>
-                            <li><a href="#studio" class="text-sm text-gray-500 dark:text-gray-400 hover:text-kinako transition-colors">Studio Info</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 class="text-sm font-bold text-zunda dark:text-white mb-4 tracking-wider" data-i18n="footer-connect">CONNECT</h4>
-                        <ul class="space-y-3">
-                            <li><a href="#contact" class="text-sm text-gray-500 dark:text-gray-400 hover:text-kinako transition-colors">Contact Form</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="pt-8 border-t border-gray-100 dark:border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-sm text-gray-400 font-medium">
-                    <span data-i18n="footer-rights">&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved.</span>
-                </p>
-                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-10 h-10 rounded-full bg-surface dark:bg-zunda border border-gray-200 flex items-center justify-center text-gray-400 hover:text-kinako hover:border-kinako transition-colors focus:outline-none" aria-label="Back to top">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
-                    </svg>
-                </button>
-            </div>
+    <footer class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="border-t border-zunda/15 dark:border-white/15 py-8 text-sm text-zunda-light dark:text-gray-400">
+            <p data-i18n="footer-rights">&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Scroll Animation Script -->
+    <!-- Page Script -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
             // Dark Mode Toggle Logic
             const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
             const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
@@ -564,33 +339,7 @@
                 }
             });
 
-            // Magnetic Buttons
-            if (window.matchMedia("(pointer: fine)").matches) {
-                // Magnetic effect
-                document.querySelectorAll('.magnetic-btn').forEach(btn => {
-                    btn.addEventListener('mousemove', (e) => {
-                        const rect = btn.getBoundingClientRect();
-                        const x = e.clientX - rect.left - rect.width / 2;
-                        const y = e.clientY - rect.top - rect.height / 2;
-                        btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-                    });
-                    btn.addEventListener('mouseleave', () => {
-                        btn.style.transform = 'translate(0px, 0px)';
-                    });
-                });
-            }
-
-            // Mouse-following Orbs
-            const orb1 = document.getElementById('orb-1');
-            const orb2 = document.getElementById('orb-2');
-            window.addEventListener('mousemove', (e) => {
-                const x = (e.clientX / window.innerWidth - 0.5) * 40;
-                const y = (e.clientY / window.innerHeight - 0.5) * 40;
-                if(orb1) orb1.style.transform = `translate(${x}px, ${y}px)`;
-                if(orb2) orb2.style.transform = `translate(${-x}px, ${-y}px)`;
-            });
-
-            // Cinematic Text Reveal Trigger
+            // 見出しの表示
             setTimeout(() => {
                 document.querySelectorAll('.reveal-text').forEach(el => el.classList.add('is-revealed'));
             }, 100);
@@ -605,53 +354,6 @@
                 }, 800);
             }
 
-            const observerOptions = {
-                root: null,
-                rootMargin: '50px',
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                let delay = 0;
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        setTimeout(() => {
-                            entry.target.classList.add('is-visible');
-                        }, delay);
-                        delay += 150; // 150ms stagger
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-
-            const sections = document.querySelectorAll('.fade-in-section');
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-            
-            // 3D Tilt Logic
-            const tiltCards = document.querySelectorAll('.tilt-card');
-            tiltCards.forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    const rotateX = ((y - centerY) / centerY) * -5; // Max 5 deg tilt
-                    const rotateY = ((x - centerX) / centerX) * 5;
-                    
-                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
-                    card.style.transition = 'transform 0.5s ease-out';
-                });
-                card.addEventListener('mouseenter', () => {
-                    card.style.transition = 'none';
-                });
-            });
-            
             // Smart Header (Hide on scroll down, show on scroll up)
             let lastScroll = 0;
             const header = document.getElementById('main-header');
@@ -679,6 +381,7 @@
             
             menuBtn.addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
+                menuBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.contains('hidden')));
                 if (mobileMenu.classList.contains('hidden')) {
                     menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
                 } else {
@@ -689,6 +392,7 @@
             document.querySelectorAll('.mobile-link, .mobile-lang-btn').forEach(link => {
                 link.addEventListener('click', () => {
                     mobileMenu.classList.add('hidden');
+                    menuBtn.setAttribute('aria-expanded', 'false');
                     menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
                 });
             });
@@ -699,11 +403,11 @@
                     e.preventDefault();
                     const href = this.getAttribute('href');
                     if (href === '#') {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        window.scrollTo({ top: 0, behavior: scrollBehavior });
                         return;
                     }
                     document.querySelector(href).scrollIntoView({
-                        behavior: 'smooth'
+                        behavior: scrollBehavior
                     });
                 });
             });
@@ -714,18 +418,28 @@
     <script>
         const i18nData = {
             ja: {
+                "nav-business": "開発実績",
+                "nav-about": "概要",
+                "nav-studio": "事業者情報",
+                "nav-contact": "お問い合わせ",
                 "hero-line1": "あふれる衝動を、",
                 "hero-line2": "洗練されたプロダクトに。",
-                "hero-desc": "真空工堂（Digital Studio Shinku-Kodo）は、テクノロジーとアイデアの力で新しい価値を創造する、パーソナル・ソフトウェア開発スタジオです。",
-                "discover-more": "Discover More",
-                "about-title": "組織概要",
-                "about-desc": "Digital Studio Shinku-Kodo は、個人開発から生まれたソフトウェア開発スタジオです。<br>最新のAI（LLM）技術や、React Native、Next.js、Supabaseといったモダンなフロントエンド・バックエンド技術を積極的に採用し、社会の多様なニーズに柔軟かつ迅速に応えるプロダクトを生み出しています。",
-                "business-title": "事業内容・プロジェクト",
-                "business-desc": "モバイルアプリケーションおよびWebサービスの企画・開発・運営を行っています。",
-                "gwavr-desc": "\"Voice of Queers\"をコンセプトに、クィアなクリエイターの声を可視化するPodcastキュレーションメディア。100番組以上の配信をAIによる自動文字起こし・意味づけ技術で解析し、「あの話題について話していた回」をピンポイントで見つけ出せる新しい音声探索体験も提供しています。",
+                "hero-desc": "真空工堂は、個人開発から生まれたソフトウェア開発スタジオです。Webサービスとモバイルアプリを、企画から公開後の運用まで手がけています。",
+                "hero-cta-contact": "開発を相談する",
+                "discover-more": "開発実績を見る",
+                "business-title": "開発実績",
+                "business-desc": "企画から運用まで、すべて自社で手がけているプロダクトです。",
+                "gwavr-desc": "クィアなクリエイターのPodcastやブログを集めたメディアです。コンセプトは「Voice of Queers」。100番組以上の配信をAIで文字起こしし、「あの話をしていた回」を探せる仕組みもつくっています。",
                 "gwavr-link": "gwavr.com を見る",
-                "rootna-desc": "アラビア語特有の「語根（Root）」システムに着目した、AI駆動型の語彙学習・探索Webアプリケーション。単語から語根を特定し、派生語のネットワークを効率的に学べる機能を最新のAI（Gemini）とモダンインフラで構築・運用しています。",
+                "rootna-desc": "アラビア語の「語根（Root）」から、単語のつながりをたどれる語彙学習Webアプリです。紙の辞書では見えにくい派生語の広がりを、AIを使って整理しています。",
                 "rootna-link": "rootna.net を見る",
+                "about-title": "真空工堂について",
+                "about-desc": "自社のサービスを企画から手がけ、開発と運営を続けています。外部からの開発のご依頼も、同じやり方でお受けしています。<br>ご相談から設計、実装、公開後の運用まで、開発者が直接担当します。",
+                "tech-label": "対応できること",
+                "cap-web": "Webサービスの開発",
+                "cap-app": "iOS / Androidアプリの開発",
+                "cap-ai": "AI（LLM）を使った機能の開発",
+                "cap-design": "企画とUI設計",
                 "studio-title": "事業者情報",
                 "studio-name-label": "屋号",
                 "studio-name-value": "真空工堂（Digital Studio Shinku-Kodo）",
@@ -736,58 +450,70 @@
                 "studio-business-label": "事業内容",
                 "studio-business-value": "モバイルアプリケーションおよびWebサービスの企画・開発・運営",
                 "contact-title": "お問い合わせ",
-                "contact-desc": "事業に関するお問い合わせやご相談は、以下のメールよりお願いいたします。",
-                "contact-card-title": "お気軽にご連絡ください",
-                "contact-card-desc": "プロジェクトのご相談、協業のお問い合わせなど、メールにて受け付けております。通常、2〜3営業日以内にご返信いたします。",
-                "contact-btn": "お問い合わせはこちら",
-                "footer-pages": "PAGES",
-                "footer-connect": "CONNECT",
-                "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved."
+                "contact-card-desc": "新しいサービスの立ち上げ、アプリの開発、AI機能の追加など、内容が固まっていない段階でもご相談いただけます。通常、2〜3営業日以内にお返事します。",
+                "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved.",
+                "contact-btn": "フォームを開く"
             },
             en: {
+                "nav-business": "Projects",
+                "nav-about": "About",
+                "nav-studio": "Studio",
+                "nav-contact": "Contact",
                 "hero-line1": "From pure impulse,",
                 "hero-line2": "to polished product.",
-                "hero-desc": "Digital Studio Shinku-Kodo is a personal software development studio that creates new value through the power of technology and ideas.",
-                "discover-more": "Discover More",
-                "about-title": "About Us",
-                "about-desc": "Digital Studio Shinku-Kodo is a software development studio born from indie hacking.<br>By actively adopting modern frontend and backend technologies like AI (LLMs), React Native, Next.js, and Supabase, we create products that flexibly and rapidly respond to diverse societal needs.",
-                "business-title": "Business & Projects",
-                "business-desc": "We plan, develop, and operate mobile applications and web services.",
-                "gwavr-desc": "A podcast curation media that visualizes the voices of queer creators under the concept \"Voice of Queers\". We provide a new audio discovery experience using AI transcription and semantic analysis across 100+ participating podcasts, allowing users to pinpoint \"that episode where they talked about that topic.\"",
+                "hero-desc": "Shinku-Kodo is a software studio that grew out of personal projects. I plan, build and run web services and mobile apps.",
+                "hero-cta-contact": "Discuss a project",
+                "discover-more": "See the work",
+                "business-title": "Projects",
+                "business-desc": "Products planned, built and run entirely in-house.",
+                "gwavr-desc": "A home for podcasts and blogs by queer creators, built around the idea of “Voice of Queers”. More than 100 shows are transcribed with AI, so you can look for the episode where they talked about that one thing.",
                 "gwavr-link": "Visit gwavr.com",
-                "rootna-desc": "An AI-driven vocabulary learning and exploration web app focusing on the Arabic \"Root\" system. Built on modern infrastructure and the latest AI (Gemini), it allows users to identify roots from words and efficiently learn networks of derivative words.",
+                "rootna-desc": "A web app for learning Arabic vocabulary by following words back to their shared root. It uses AI to map out the related words that are hard to see in a paper dictionary.",
                 "rootna-link": "Visit rootna.net",
-                "studio-title": "Studio Info",
+                "about-title": "About Shinku-Kodo",
+                "about-desc": "I plan, build and run my own products, and take on development work for others in the same way.<br>From the first conversation through design, development and post-launch operation, you deal directly with the developer.",
+                "tech-label": "What I can help with",
+                "cap-web": "Web services",
+                "cap-app": "iOS / Android apps",
+                "cap-ai": "Features built on AI (LLMs)",
+                "cap-design": "Product planning and UI design",
+                "studio-title": "Studio",
                 "studio-name-label": "Trade Name",
                 "studio-name-value": "Digital Studio Shinku-Kodo",
                 "studio-address-label": "Location",
                 "studio-address-value": "6-1-3 Kita 4-jo Nishi, Chuo-ku, Sapporo,<br>Hokkaido 060-0004, Japan",
                 "studio-founded-label": "Founded",
                 "studio-founded-value": "March 2026",
-                "studio-business-label": "Business Domain",
+                "studio-business-label": "Business",
                 "studio-business-value": "Planning, development, and operation of mobile applications and web services",
-                "contact-title": "Contact Us",
-                "contact-desc": "For business inquiries or consultations, please contact us via email.",
-                "contact-card-title": "Feel free to get in touch",
-                "contact-card-desc": "We welcome project consultations and collaboration inquiries via email. We typically respond within 2-3 business days.",
-                "contact-btn": "Contact Us via Email",
-                "footer-pages": "PAGES",
-                "footer-connect": "CONNECT",
-                "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved."
+                "contact-title": "Contact",
+                "contact-card-desc": "A new service, an app, an AI feature for something you already run: you can write before the details are settled. I usually reply within 2–3 business days.",
+                "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved.",
+                "contact-btn": "Open the form"
             },
             zh: {
+                "nav-business": "开发实绩",
+                "nav-about": "简介",
+                "nav-studio": "工作室信息",
+                "nav-contact": "联系",
                 "hero-line1": "将满腔的热情，",
                 "hero-line2": "化为精致的产品。",
-                "hero-desc": "真空工堂（Digital Studio Shinku-Kodo）是一家个人软件开发工作室，致力于通过技术与创意的力量创造新价值。",
-                "discover-more": "了解更多",
-                "about-title": "关于我们",
-                "about-desc": "Digital Studio Shinku-Kodo 是一家源于独立开发的软件开发工作室。<br>我们积极采用最新的AI（LLM）技术以及 React Native、Next.js、Supabase 等现代前后端技术，打造能够灵活、快速响应社会多样化需求的产品。",
-                "business-title": "业务与项目",
-                "business-desc": "我们策划、开发并运营移动应用和网络服务。",
-                "gwavr-desc": "以 \"Voice of Queers\" 为理念，可视化酷儿创作者声音的播客策展媒体。我们利用AI自动语音转文字及语义分析技术解析100多个参与播客的内容，提供能够精准定位“谈论那个话题的那一集”的全新音频探索体验。",
+                "hero-desc": "真空工堂是一家从个人开发起步的软件开发工作室，从企划到上线后的运营，制作Web服务与移动应用。",
+                "hero-cta-contact": "咨询开发",
+                "discover-more": "查看实绩",
+                "business-title": "开发实绩",
+                "business-desc": "从企划到运营，全部由工作室自己完成的产品。",
+                "gwavr-desc": "汇集酷儿创作者播客与博客的媒体，理念是“Voice of Queers”。我们用AI为100多个播客节目生成文字稿，方便找到“聊过那件事的那一集”。",
                 "gwavr-link": "访问 gwavr.com",
-                "rootna-desc": "一款专注于阿拉伯语独特“词根（Root）”系统的AI驱动词汇学习与探索Web应用。通过最新的AI（Gemini）和现代基础设施，帮助用户从单词中识别词根，并高效学习派生词网络。",
+                "rootna-desc": "从阿拉伯语的“词根（Root）”出发，沿着单词之间的联系学习词汇的Web应用。纸质词典里不容易看清的派生词关系，用AI做了整理。",
                 "rootna-link": "访问 rootna.net",
+                "about-title": "关于真空工堂",
+                "about-desc": "我们自己企划、开发并运营产品，也以同样的方式承接外部的开发委托。<br>从最初的沟通到设计、开发和上线后的运营，都由开发者本人直接负责。",
+                "tech-label": "可承接范围",
+                "cap-web": "Web服务开发",
+                "cap-app": "iOS / Android 应用开发",
+                "cap-ai": "基于AI（LLM）的功能开发",
+                "cap-design": "产品企划与UI设计",
                 "studio-title": "工作室信息",
                 "studio-name-label": "商号",
                 "studio-name-value": "真空工堂（Digital Studio Shinku-Kodo）",
@@ -797,28 +523,34 @@
                 "studio-founded-value": "2026年3月",
                 "studio-business-label": "业务范围",
                 "studio-business-value": "移动应用和网络服务的策划、开发与运营",
-                "contact-title": "联系我们",
-                "contact-desc": "有关业务咨询或合作，请通过电子邮件与我们联系。",
-                "contact-card-title": "欢迎随时联系",
-                "contact-card-desc": "项目咨询、合作意向等均可通过电子邮件提交。我们通常会在2-3个工作日内回复。",
-                "contact-btn": "通过邮件联系",
-                "footer-pages": "页面",
-                "footer-connect": "联系",
-                "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. 保留所有权利。"
+                "contact-title": "联系",
+                "contact-card-desc": "新服务的启动、应用开发、添加AI功能等，内容还没有确定也可以来信咨询。通常会在2-3个工作日内回复。",
+                "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. 保留所有权利。",
+                "contact-btn": "打开表单"
             },
             ar: {
+                "nav-business": "الأعمال",
+                "nav-about": "نبذة",
+                "nav-studio": "معلومات الاستوديو",
+                "nav-contact": "اتصل بنا",
                 "hero-line1": "نحوّل الشغف الغامر،",
                 "hero-line2": "إلى منتجات راقية.",
-                "hero-desc": "استوديو Shinku-Kodo الرقمي هو استوديو شخصي لتطوير البرمجيات يبتكر قيمة جديدة من خلال قوة التكنولوجيا والأفكار.",
-                "discover-more": "اكتشف المزيد",
-                "about-title": "من نحن",
-                "about-desc": "استوديو Shinku-Kodo هو استوديو لتطوير البرمجيات نشأ من التطوير المستقل.<br>من خلال الاعتماد بنشاط على تقنيات الذكاء الاصطناعي (LLMs) وتقنيات الواجهة الأمامية والخلفية الحديثة مثل React Native و Next.js و Supabase، نبتكر منتجات تستجيب بمرونة وسرعة للاحتياجات المجتمعية المتنوعة.",
-                "business-title": "الأعمال والمشاريع",
-                "business-desc": "نقوم بتخطيط وتطوير وإدارة تطبيقات الهاتف المحمول وخدمات الويب.",
-                "gwavr-desc": "منصة تنظيم البودكاست تسلط الضوء على أصوات المبدعين الكويريين تحت مفهوم \"Voice of Queers\". نوفر تجربة استكشاف صوتية جديدة باستخدام تقنيات التفريغ الصوتي والتحليل الدلالي بالذكاء الاصطناعي لأكثر من 100 بودكاست مشارك، مما يتيح للمستخدمين العثور بدقة على \"تلك الحلقة التي تحدثوا فيها عن ذلك الموضوع\".",
+                "hero-desc": "شينكو-كودو استوديو لتطوير البرمجيات بدأ من مشاريع شخصية. نعمل على خدمات الويب وتطبيقات الهاتف من التخطيط حتى التشغيل بعد الإطلاق.",
+                "hero-cta-contact": "ناقش مشروعك",
+                "discover-more": "شاهد الأعمال",
+                "business-title": "الأعمال",
+                "business-desc": "منتجات نتولاها بالكامل بأنفسنا، من التخطيط إلى التشغيل.",
+                "gwavr-desc": "منصة تجمع بودكاست ومدونات المبدعين الكويريين، وفكرتها «Voice of Queers». نفرّغ أكثر من 100 برنامج بودكاست نصياً بالذكاء الاصطناعي لتسهيل العثور على الحلقة التي دار فيها ذلك الحديث.",
                 "gwavr-link": "زيارة gwavr.com",
-                "rootna-desc": "تطبيق ويب لتعلم واستكشاف المفردات مدعوم بالذكاء الاصطناعي، يركز على نظام \"الجذر\" الفريد في اللغة العربية. تم بناؤه باستخدام بنية تحتية حديثة وأحدث تقنيات الذكاء الاصطناعي (Gemini)، لتمكين المستخدمين من تحديد الجذور من الكلمات وتعلم شبكات الكلمات المشتقة بكفاءة.",
+                "rootna-desc": "تطبيق ويب لتعلّم المفردات العربية بتتبّع الكلمات انطلاقاً من جذرها. يستخدم الذكاء الاصطناعي لترتيب المشتقات التي يصعب رؤية ترابطها في القاموس الورقي.",
                 "rootna-link": "زيارة rootna.net",
+                "about-title": "عن Shinku-Kodo",
+                "about-desc": "نخطط منتجاتنا ونطوّرها ونشغّلها بأنفسنا، ونقبل طلبات التطوير من الآخرين بالطريقة نفسها.<br>من المحادثة الأولى إلى التصميم والبرمجة والتشغيل بعد الإطلاق، تتعامل مباشرة مع المطوّر.",
+                "tech-label": "ما يمكننا تقديمه",
+                "cap-web": "تطوير خدمات الويب",
+                "cap-app": "تطوير تطبيقات iOS / Android",
+                "cap-ai": "ميزات تعتمد على الذكاء الاصطناعي (LLM)",
+                "cap-design": "التخطيط وتصميم الواجهات",
                 "studio-title": "معلومات الاستوديو",
                 "studio-name-label": "الاسم التجاري",
                 "studio-name-value": "استوديو Shinku-Kodo الرقمي",
@@ -829,13 +561,9 @@
                 "studio-business-label": "مجال العمل",
                 "studio-business-value": "تخطيط وتطوير وإدارة تطبيقات الهاتف المحمول وخدمات الويب",
                 "contact-title": "اتصل بنا",
-                "contact-desc": "للاستفسارات التجارية أو الاستشارات، يرجى التواصل معنا عبر البريد الإلكتروني.",
-                "contact-card-title": "لا تتردد في التواصل معنا",
-                "contact-card-desc": "نرحب باستشارات المشاريع واستفسارات التعاون عبر البريد الإلكتروني. نرد عادة خلال 2-3 أيام عمل.",
-                "contact-btn": "تواصل معنا عبر البريد الإلكتروني",
-                "footer-pages": "الصفحات",
-                "footer-connect": "تواصل",
-                "footer-rights": "جميع الحقوق محفوظة &copy; 2026 لاستوديو Shinku-Kodo الرقمي."
+                "contact-card-desc": "خدمة جديدة أو تطبيق أو ميزة ذكاء اصطناعي: يمكنك مراسلتنا حتى قبل أن تتضح التفاصيل. نرد عادة خلال 2-3 أيام عمل.",
+                "footer-rights": "جميع الحقوق محفوظة &copy; 2026 لاستوديو Shinku-Kodo الرقمي.",
+                "contact-btn": "افتح النموذج"
             }
         };
 
