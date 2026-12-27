@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Studio Shinku-Kodo | 真空工堂</title>
+    <meta name="description" content="从个人开发起步的软件开发工作室“真空工堂（Digital Studio Shinku-Kodo）”官方网站。从企划到上线后的运营，制作Web服务与移动应用。">
+    <meta property="og:title" content="Digital Studio Shinku-Kodo | 真空工堂">
+    <meta property="og:description" content="从个人开发起步的软件开发工作室“真空工堂（Digital Studio Shinku-Kodo）”官方网站。从企划到上线后的运营，制作Web服务与移动应用。">
+    <meta property="og:url" content="https://www.shinkukodo.com/zh/">
+    <meta property="og:image" content="https://www.shinkukodo.com/ogp.jpg">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.shinkukodo.com/zh/">
+    <link rel="alternate" hreflang="ja" href="https://www.shinkukodo.com/">
+    <link rel="alternate" hreflang="en" href="https://www.shinkukodo.com/en/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.shinkukodo.com/zh/">
+    <link rel="alternate" hreflang="ar" href="https://www.shinkukodo.com/ar/">
+    <link rel="alternate" hreflang="x-default" href="https://www.shinkukodo.com/en/">
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo-512.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- JSON-LD for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "真空工堂 (Digital Studio Shinku-Kodo)",
+      "url": "https://www.shinkukodo.com/",
+      "logo": "https://www.shinkukodo.com/logo-512.png",
+      "description": "Webサービスとモバイルアプリを、企画から公開後の運用まで手がけるソフトウェア開発スタジオ",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "060-0004",
+        "addressLocality": "札幌市中央区北4条西",
+        "streetAddress": "6-1-3",
+        "addressRegion": "北海道",
+        "addressCountry": "JP"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+        // 表示される前に、言語と明暗の設定を当てる。言語を切り替えたときは読み込み画面を出さない
+        (() => {
+            const root = document.documentElement;
+            // トップページは、ブラウザの言語に合わせて vercel.json が各言語へ送る（?auto が付く）。前に選んだ言語があれば、そちらを優先する
+            const query = new URLSearchParams(location.search);
+            const chosen = localStorage.getItem('preferred-lang');
+            if (query.has('auto') || (location.pathname === '/' && !query.has('lang'))) {
+                if (['ja', 'en', 'zh', 'ar'].includes(chosen) && chosen !== root.lang) {
+                    location.replace(chosen === 'ja' ? '/?lang=ja' : `/${chosen}/`);
+                    return;
+                }
+                if (query.has('auto')) history.replaceState(null, '', location.pathname + location.hash);
+            }
+            const theme = localStorage.getItem('color-theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) root.classList.add('dark');
+            if (sessionStorage.getItem('skip-splash')) {
+                sessionStorage.removeItem('skip-splash');
+                root.classList.add('no-splash');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-surface dark:bg-zunda text-zunda-light dark:text-gray-300 font-sans antialiased overflow-x-hidden selection:bg-zunda selection:text-white dark:selection:bg-white dark:selection:text-zunda leading-relaxed">
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 z-[9999] bg-surface dark:bg-zunda flex items-center justify-center transition-opacity duration-500">
+        <div class="relative flex flex-col items-center justify-center">
+            <img src="/running-cat-flipbook.gif" alt="" class="mb-4 md:mb-0 md:absolute md:end-full md:me-3 md:top-1/2 md:-translate-y-1/2 h-16 w-auto object-contain mix-blend-multiply dark:mix-blend-screen dark:invert">
+            <div class="text-zunda dark:text-white" role="img" aria-label="真空工堂">
+                <svg viewBox="-.3 -.3 49.307 12.6" class="logo-ja h-7 w-auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.5"><g transform="translate(0 0)"><path d="M5.5 0.5L5.5 3.3"/><path d="M1.4 1.25L9.6 1.25"/><path d="M2.3 9.5L2.3 4.2Q2.3 3.4 3.0999999999999996 3.4L7.8999999999999995 3.4Q8.7 3.4 8.7 4.2L8.7 9.5"/><path stroke-width="1.15" d="M2.3 5.45L8.7 5.45"/><path stroke-width="1.15" d="M2.3 7.4L8.7 7.4"/><path d="M0.5 9.5L10.5 9.5"/><path d="M2.9 9.7L1 11.5"/><path d="M8.1 9.7L10 11.5"/></g><g transform="translate(12.569 0)"><path d="M5.5 0.5L5.5 1.5"/><path d="M0.5 3.5L0.5 2.3Q0.5 1.5 1.3 1.5L9.7 1.5Q10.5 1.5 10.5 2.3L10.5 3.5"/><path d="M3.7 3.6L3.7 5.3Q3.7 6.1 2.9 6.1L0.7 6.1"/><path d="M7.3 3.6L7.3 5.3Q7.3 6.1 8.1 6.1L10.3 6.1"/><path d="M1.5 8.5L9.5 8.5"/><path d="M5.5 8.5L5.5 11.5"/><path d="M0.5 11.5L10.5 11.5"/></g><g transform="translate(25.138 0)"><path d="M1.5 1.5L9.5 1.5"/><path d="M5.5 1.5L5.5 11.5"/><path d="M0.5 11.5L10.5 11.5"/></g><g transform="translate(37.707 0)"><path d="M5.5 0.5L5.5 2.5"/><path d="M2.1 0.5L2.9 2.5"/><path d="M8.9 0.5L8.1 2.5"/><path d="M0.5 4.5L0.5 3.3Q0.5 2.5 1.3 2.5L9.7 2.5Q10.5 2.5 10.5 3.3L10.5 4.5"/><path d="M2.7 5.5Q2.7 4.7 3.5 4.7L7.500000000000001 4.7Q8.3 4.7 8.3 5.5L8.3 6.1000000000000005Q8.3 6.9 7.500000000000001 6.9L3.5 6.9Q2.7 6.9 2.7 6.1000000000000005Z"/><path d="M5.5 6.9L5.5 11.5"/><path d="M1.5 9.1L9.5 9.1"/><path d="M0.5 11.5L10.5 11.5"/></g></g></svg>
+                <svg viewBox="-.2 -.2 82 9.4" class="logo-en h-5 w-auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.6"><g transform="translate(0 0)"><path d="M5.4 0.6L2.1 0.6Q0.6 0.6 0.6 2.1L0.6 3Q0.6 4.5 2.1 4.5L3.9000000000000004 4.5Q5.4 4.5 5.4 6L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L0.6 8.4"/></g><g transform="translate(8.3 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.4 0.6L5.4 8.4"/><path d="M0.6 4.5L5.4 4.5"/></g><g transform="translate(16.6 0)"><path d="M0.6 0.6L0.6 8.4"/></g><g transform="translate(20.1 0)"><path d="M0.6 8.4L0.6 0.85Q0.6 0.6 0.7349165286801079 0.8104697847409684L5.4650834713198915 8.189530215259031Q5.6 8.4 5.6 8.15L5.6 0.6"/></g><g transform="translate(28.6 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(36.8 0)"><path d="M0.6 0.6L0.6 6.9Q0.6 8.4 2.1 8.4L3.9000000000000004 8.4Q5.4 8.4 5.4 6.9L5.4 0.6"/></g><g transform="translate(45.1 0)"><path d="M0.5 4.5L2.9 4.5"/></g><g transform="translate(50.8 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(59 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g><g transform="translate(67.3 0)"><path d="M.6 .6H3Q5.4 .6 5.4 3V6Q5.4 8.4 3 8.4H.6Z"/></g><g transform="translate(75.6 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g></g></svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header" class="fixed w-full top-0 z-50 bg-surface dark:bg-zunda border-b border-zunda/10 dark:border-white/10 transition-transform duration-300">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#" class="flex items-center flex-shrink-0" aria-label="真空工堂 Shinku-Kodo">
+                    <svg viewBox="0 0 1000 1000" class="w-10 h-10 md:w-11 md:h-11 text-zunda dark:text-white" aria-hidden="true"><mask id="logo-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><rect width="1000" height="1000" fill="#fff"/><path transform="translate(-905 -385) scale(2)" d="M150 520 C214 548 276 520 334 480 C402 436 482 434 560 405 C632 378 660 342 744 322 C762 316 778 302 798 284 L806 318 L832 296 L829 340 C842 356 838 380 854 398 C848 418 832 428 812 421 C772 408 744 424 740 456 C780 474 834 456 880 494 C884 510 872 516 858 508 C800 494 750 530 692 527 C676 524 670 514 662 503 C612 545 560 542 512 547 C462 556 452 612 398 634 C350 652 326 650 304 688 L280 730 L220 730 C244 700 262 654 288 616 C338 594 346 546 358 502 C290 556 216 584 148 544 C138 536 140 518 150 520Z"/></mask><rect width="1000" height="1000" rx="180" fill="currentColor" mask="url(#logo-mark)"/></svg>
+                    <span class="ms-2.5 text-zunda dark:text-white">
+                        <svg viewBox="63 0 148.121 51" class="logo-ja h-10 md:h-11 w-auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(64 7.5) scale(3)" stroke-width="1.5"><g transform="translate(0 0)"><path d="M5.5 0.5L5.5 3.3"/><path d="M1.4 1.25L9.6 1.25"/><path d="M2.3 9.5L2.3 4.2Q2.3 3.4 3.0999999999999996 3.4L7.8999999999999995 3.4Q8.7 3.4 8.7 4.2L8.7 9.5"/><path stroke-width="1.15" d="M2.3 5.45L8.7 5.45"/><path stroke-width="1.15" d="M2.3 7.4L8.7 7.4"/><path d="M0.5 9.5L10.5 9.5"/><path d="M2.9 9.7L1 11.5"/><path d="M8.1 9.7L10 11.5"/></g><g transform="translate(12.569 0)"><path d="M5.5 0.5L5.5 1.5"/><path d="M0.5 3.5L0.5 2.3Q0.5 1.5 1.3 1.5L9.7 1.5Q10.5 1.5 10.5 2.3L10.5 3.5"/><path d="M3.7 3.6L3.7 5.3Q3.7 6.1 2.9 6.1L0.7 6.1"/><path d="M7.3 3.6L7.3 5.3Q7.3 6.1 8.1 6.1L10.3 6.1"/><path d="M1.5 8.5L9.5 8.5"/><path d="M5.5 8.5L5.5 11.5"/><path d="M0.5 11.5L10.5 11.5"/></g><g transform="translate(25.138 0)"><path d="M1.5 1.5L9.5 1.5"/><path d="M5.5 1.5L5.5 11.5"/><path d="M0.5 11.5L10.5 11.5"/></g><g transform="translate(37.707 0)"><path d="M5.5 0.5L5.5 2.5"/><path d="M2.1 0.5L2.9 2.5"/><path d="M8.9 0.5L8.1 2.5"/><path d="M0.5 4.5L0.5 3.3Q0.5 2.5 1.3 2.5L9.7 2.5Q10.5 2.5 10.5 3.3L10.5 4.5"/><path d="M2.7 5.5Q2.7 4.7 3.5 4.7L7.500000000000001 4.7Q8.3 4.7 8.3 5.5L8.3 6.1000000000000005Q8.3 6.9 7.500000000000001 6.9L3.5 6.9Q2.7 6.9 2.7 6.1000000000000005Z"/><path d="M5.5 6.9L5.5 11.5"/><path d="M1.5 9.1L9.5 9.1"/><path d="M0.5 11.5L10.5 11.5"/></g></g></svg>
+                        <svg viewBox="63 0 192.4 51" class="logo-en h-10 md:h-11 w-auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(64 15) scale(2.333)" stroke-width="1.6"><g transform="translate(0 0)"><path d="M5.4 0.6L2.1 0.6Q0.6 0.6 0.6 2.1L0.6 3Q0.6 4.5 2.1 4.5L3.9000000000000004 4.5Q5.4 4.5 5.4 6L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L0.6 8.4"/></g><g transform="translate(8.3 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.4 0.6L5.4 8.4"/><path d="M0.6 4.5L5.4 4.5"/></g><g transform="translate(16.6 0)"><path d="M0.6 0.6L0.6 8.4"/></g><g transform="translate(20.1 0)"><path d="M0.6 8.4L0.6 0.85Q0.6 0.6 0.7349165286801079 0.8104697847409684L5.4650834713198915 8.189530215259031Q5.6 8.4 5.6 8.15L5.6 0.6"/></g><g transform="translate(28.6 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(36.8 0)"><path d="M0.6 0.6L0.6 6.9Q0.6 8.4 2.1 8.4L3.9000000000000004 8.4Q5.4 8.4 5.4 6.9L5.4 0.6"/></g><g transform="translate(45.1 0)"><path d="M0.5 4.5L2.9 4.5"/></g><g transform="translate(50.8 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(59 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g><g transform="translate(67.3 0)"><path d="M.6 .6H3Q5.4 .6 5.4 3V6Q5.4 8.4 3 8.4H.6Z"/></g><g transform="translate(75.6 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g></g></svg>
+                    </span>
+                </a>
+                <div class="flex items-center gap-2 md:gap-8">
+                    <nav class="hidden md:block">
+                        <ul class="flex items-center gap-8 text-sm font-medium">
+                            <li><a href="#business" class="hover:text-zunda dark:hover:text-white transition-colors">开发实绩</a></li>
+                            <li><a href="#about" class="hover:text-zunda dark:hover:text-white transition-colors">简介</a></li>
+                            <li><a href="#studio" class="hover:text-zunda dark:hover:text-white transition-colors">工作室信息</a></li>
+                            <li><a href="#contact" class="hover:text-zunda dark:hover:text-white transition-colors">联系</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Language Switcher -->
+                        <div class="relative group hidden sm:block">
+                            <button id="lang-menu-button" aria-label="Language" aria-haspopup="true" class="flex items-center p-2 text-sm font-medium hover:text-zunda dark:hover:text-white transition-colors">
+                                <span id="current-lang-label">ZH</span>
+                            </button>
+                            <div class="absolute end-0 top-full w-32 bg-white dark:bg-[#242624] border border-zunda/10 dark:border-white/10 rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 py-1 z-50">
+                                <a href="/?lang=ja" class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-zunda/5 dark:hover:bg-white/10" data-lang="ja" lang="ja" hreflang="ja">日本語</a>
+                                <a href="/en/" class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-zunda/5 dark:hover:bg-white/10" data-lang="en" lang="en" hreflang="en">English</a>
+                                <a href="/zh/" class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-zunda/5 dark:hover:bg-white/10" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+                                <a href="/ar/" class="lang-btn block w-full text-start px-4 py-2 text-sm text-zunda dark:text-white hover:bg-zunda/5 dark:hover:bg-white/10" data-lang="ar" lang="ar" hreflang="ar">العربية</a>
+                            </div>
+                        </div>
+                        <button id="theme-toggle" class="p-2 text-zunda dark:text-white hover:opacity-60 transition-opacity" aria-label="Toggle Dark Mode">
+                            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                            </svg>
+                            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </button>
+                        <button id="mobile-menu-button" class="md:hidden p-2 -me-2 text-zunda dark:text-white" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface dark:bg-zunda border-b border-zunda/10 dark:border-white/10 absolute w-full start-0 top-full">
+            <ul class="flex flex-col px-6 py-4 text-base font-medium text-zunda dark:text-white">
+                <li><a href="#business" class="mobile-link block py-2.5">开发实绩</a></li>
+                <li><a href="#about" class="mobile-link block py-2.5">简介</a></li>
+                <li><a href="#studio" class="mobile-link block py-2.5">工作室信息</a></li>
+                <li><a href="#contact" class="mobile-link block py-2.5">联系</a></li>
+            </ul>
+            <!-- Language Switcher (Mobile) -->
+            <div class="sm:hidden flex flex-wrap gap-1 mx-6 py-3 border-t border-zunda/10 dark:border-white/10">
+                <a href="/?lang=ja" class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white" data-lang="ja" lang="ja" hreflang="ja">日本語</a>
+                <a href="/en/" class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white" data-lang="en" lang="en" hreflang="en">English</a>
+                <a href="/zh/" class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+                <a href="/ar/" class="lang-btn mobile-lang-btn first:-ms-3 px-3 py-2 text-sm text-zunda dark:text-white" data-lang="ar" lang="ar" hreflang="ar">العربية</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 lg:px-8">
+        <!-- Hero -->
+        <section class="pt-36 md:pt-48 pb-20 md:pb-28">
+            <h1 class="heading text-[length:clamp(1.25rem,7.2vw,4rem)] font-bold text-zunda dark:text-white leading-[1.4]">
+                <span class="block reveal-text">将满腔的热情，</span>
+                <span class="block reveal-text" style="transition-delay: 150ms;">化为精致的产品。</span>
+            </h1>
+            <div class="mt-8 md:mt-10">
+                <div>
+                    <p class="max-w-2xl md:text-lg leading-loose md:leading-loose">真空工堂是一家从个人开发起步的软件开发工作室，从企划到上线后的运营，制作Web服务与移动应用。</p>
+                    <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+                        <a href="#business" class="inline-flex items-center px-7 py-3 rounded-full font-medium text-white bg-zunda dark:bg-white dark:text-zunda hover:bg-black dark:hover:bg-gray-200 transition-colors">查看实绩</a>
+                        <a href="#contact" class="link font-medium text-zunda dark:text-white">联系</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business -->
+        <section id="business" class="scroll-mt-16 border-t border-zunda/15 dark:border-white/15 pt-10 md:pt-14 pb-20 md:pb-32">
+            <div class="grid md:grid-cols-12 gap-x-10 gap-y-3 mb-12 md:mb-16">
+                <h2 class="heading md:col-span-4 text-2xl font-bold text-zunda dark:text-white">开发实绩</h2>
+                <p class="md:col-span-8">从企划到运营，全部由工作室自己完成的产品。</p>
+            </div>
+            <div class="space-y-14 md:space-y-16">
+                <article class="grid md:grid-cols-12 gap-x-10 gap-y-5">
+                    <div class="md:col-span-4 flex items-center md:items-start gap-4">
+                        <img src="/gwavr-icon-192.webp" alt="" width="64" height="64" loading="lazy" class="w-16 h-16 rounded-2xl bg-white border border-zunda/10 dark:border-transparent">
+                        <h3 class="heading md:mt-3.5 text-2xl font-bold text-zunda dark:text-white">GWAVR<span class="gwavr-reading ms-3 text-sm font-medium text-zunda-light dark:text-gray-400">グアバー</span></h3>
+                    </div>
+                    <div class="md:col-span-8">
+                        <p class="max-w-2xl mb-5 leading-loose">汇集酷儿创作者播客与博客的媒体，理念是“Voice of Queers”。只看节目简介，很难知道每一集聊了什么。因此，我们用AI为100多个播客节目生成文字稿，并按话题建立索引，方便找到想听的那一集。</p>
+                        <dl class="max-w-2xl mb-5 space-y-2 text-sm">
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400">发布</dt>
+                                <dd class="leading-7 text-zunda dark:text-white">网站、iOS应用（2026年10月）</dd>
+                            </div>
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400">负责</dt>
+                                <dd class="leading-7 text-zunda dark:text-white">企划、设计、网站与iOS应用开发、文字稿与索引系统、运营</dd>
+                            </div>
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400">技术</dt>
+                                <dd class="leading-7 text-zunda dark:text-white">Next.js、React Native（Expo）、Supabase、Whisper、Gemma</dd>
+                            </div>
+                        </dl>
+                        <div class="flex flex-wrap gap-x-8 gap-y-3">
+                            <a href="https://www.gwavr.com" target="_blank" rel="noopener noreferrer" class="link font-medium text-zunda dark:text-white">访问 gwavr.com</a>
+                            <a href="https://apps.apple.com/jp/app/gwavr/id6791198268" target="_blank" rel="noopener noreferrer" class="link font-medium text-zunda dark:text-white">在 App Store 查看</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="grid md:grid-cols-12 gap-x-10 gap-y-5">
+                    <div class="md:col-span-4 flex items-center md:items-start gap-4">
+                        <img src="/rootna-icon-192.webp" alt="" width="64" height="64" loading="lazy" class="w-16 h-16 rounded-2xl">
+                        <h3 class="heading md:mt-3.5 text-2xl font-bold text-zunda dark:text-white">Rootna</h3>
+                    </div>
+                    <div class="md:col-span-8">
+                        <p class="max-w-2xl mb-5 leading-loose">从阿拉伯语的“词根（Root）”出发，沿着单词之间的联系学习词汇的Web应用。纸质词典里不容易看清的派生词关系，用AI做了整理。查过的单词可以保存，并通过测验复习。</p>
+                        <dl class="max-w-2xl mb-5 space-y-2 text-sm">
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400">发布</dt>
+                                <dd class="leading-7 text-zunda dark:text-white">Web应用</dd>
+                            </div>
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400">负责</dt>
+                                <dd class="leading-7 text-zunda dark:text-white">企划、设计、开发、运营</dd>
+                            </div>
+                            <div class="grid grid-cols-[5rem_1fr] gap-x-4">
+                                <dt class="leading-7 text-zunda-light dark:text-gray-400">技术</dt>
+                                <dd class="leading-7 text-zunda dark:text-white">React、Supabase、Gemini API</dd>
+                            </div>
+                        </dl>
+                        <a href="https://rootna.net" target="_blank" rel="noopener noreferrer" class="link font-medium text-zunda dark:text-white">访问 rootna.net</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="scroll-mt-16 grid md:grid-cols-12 gap-x-10 gap-y-6 border-t border-zunda/15 dark:border-white/15 pt-10 md:pt-14 pb-20 md:pb-32">
+            <h2 class="heading md:col-span-4 text-2xl font-bold text-zunda dark:text-white">关于真空工堂</h2>
+            <div class="md:col-span-8">
+                <p class="max-w-2xl md:text-lg leading-loose md:leading-loose">我们自己企划、开发并运营产品。目前，外部的开发委托仅限于经人介绍或已有往来的客户。<br>从最初的沟通到设计、开发和上线后的运营，都由开发者本人直接负责。</p>
+                <h3 class="mt-12 mb-4 text-sm font-bold text-zunda dark:text-white">可承接范围</h3>
+                <ul class="space-y-2">
+                    <li>Web服务开发</li>
+                    <li>iOS / Android 应用开发</li>
+                    <li>基于AI（LLM）的功能开发</li>
+                    <li>产品企划与UI设计</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Studio -->
+        <section id="studio" class="scroll-mt-16 grid md:grid-cols-12 gap-x-10 gap-y-6 border-t border-zunda/15 dark:border-white/15 pt-10 md:pt-14 pb-20 md:pb-32">
+            <h2 class="heading md:col-span-4 text-2xl font-bold text-zunda dark:text-white">工作室信息</h2>
+            <dl class="md:col-span-8 space-y-5 md:space-y-4">
+                <div class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
+                    <dt class="text-sm leading-relaxed sm:leading-7 text-zunda-light dark:text-gray-400">商号</dt>
+                    <dd class="leading-7 text-zunda dark:text-white">真空工堂（Digital Studio Shinku-Kodo）</dd>
+                </div>
+                <div class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
+                    <dt class="text-sm leading-relaxed sm:leading-7 text-zunda-light dark:text-gray-400">地址</dt>
+                    <dd class="leading-7 text-zunda dark:text-white">日本北海道札幌市中央区北4条西6-1-3<br>邮编：060-0004</dd>
+                </div>
+                <div class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
+                    <dt class="text-sm leading-relaxed sm:leading-7 text-zunda-light dark:text-gray-400">成立时间</dt>
+                    <dd class="leading-7 text-zunda dark:text-white">2026年3月</dd>
+                </div>
+                <div class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
+                    <dt class="text-sm leading-relaxed sm:leading-7 text-zunda-light dark:text-gray-400">业务范围</dt>
+                    <dd class="leading-7 text-zunda dark:text-white">移动应用和网络服务的策划、开发与运营</dd>
+                </div>
+                <div class="grid sm:grid-cols-[9rem_1fr] gap-x-6">
+                    <dt class="text-sm leading-relaxed sm:leading-7 text-zunda-light dark:text-gray-400">X</dt>
+                    <dd class="leading-7 text-zunda dark:text-white"><a href="https://x.com/ryotheriot" target="_blank" rel="noopener noreferrer" class="link" dir="ltr">@ryotheriot</a></dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="scroll-mt-16 grid md:grid-cols-12 gap-x-10 gap-y-6 border-t border-zunda/15 dark:border-white/15 pt-10 md:pt-14 pb-24 md:pb-40">
+            <h2 class="heading md:col-span-4 text-2xl font-bold text-zunda dark:text-white">联系</h2>
+            <div class="md:col-span-8">
+                <p class="max-w-2xl leading-loose">对产品的意见、采访或合作事宜，请通过此表单联系。通常会在2-3个工作日内回复。</p>
+                <!-- お問い合わせ用の Google フォーム -->
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSde3TtI-mnLwc7NY_RBgc-FOOxHeX1v97trWpxfikStAk3AfA/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center mt-8 px-7 py-3 rounded-full font-medium text-white bg-zunda dark:bg-white dark:text-zunda hover:bg-black dark:hover:bg-gray-200 transition-colors">打开表单</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="border-t border-zunda/15 dark:border-white/15 py-8 text-sm text-zunda-light dark:text-gray-400">
+            <p class="mb-2"><a href="/privacy.html?lang=zh" class="link">隐私政策</a></p>
+            <p>&copy; 2026 Digital Studio Shinku-Kodo. 保留所有权利。</p>
+        </div>
+    </footer>
+
+    <!-- Page Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+            // Dark Mode Toggle Logic
+            const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+            const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+            const themeToggleBtn = document.getElementById('theme-toggle');
+
+            // Set initial state
+            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                themeToggleLightIcon.classList.remove('hidden');
+                document.documentElement.classList.add('dark');
+            } else {
+                themeToggleDarkIcon.classList.remove('hidden');
+                document.documentElement.classList.remove('dark');
+            }
+
+            themeToggleBtn.addEventListener('click', function() {
+                themeToggleDarkIcon.classList.toggle('hidden');
+                themeToggleLightIcon.classList.toggle('hidden');
+                if (localStorage.getItem('color-theme')) {
+                    if (localStorage.getItem('color-theme') === 'light') {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    }
+                } else {
+                    if (document.documentElement.classList.contains('dark')) {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    } else {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    }
+                }
+            });
+
+            // 見出しの表示
+            setTimeout(() => {
+                document.querySelectorAll('.reveal-text').forEach(el => el.classList.add('is-revealed'));
+            }, 100);
+
+
+            // Splash Screen Logic
+            const splash = document.getElementById('splash-screen');
+            if (splash) {
+                setTimeout(() => {
+                    splash.style.opacity = '0';
+                    setTimeout(() => splash.remove(), 500);
+                }, 600);
+            }
+
+            // Smart Header (Hide on scroll down, show on scroll up)
+            let lastScroll = 0;
+            const header = document.getElementById('main-header');
+            
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                if (currentScroll <= 0) {
+                    header.classList.remove('header-hidden');
+                    return;
+                }
+                if (currentScroll > lastScroll && !header.classList.contains('header-hidden')) {
+                    // Scroll Down
+                    header.classList.add('header-hidden');
+                } else if (currentScroll < lastScroll && header.classList.contains('header-hidden')) {
+                    // Scroll Up
+                    header.classList.remove('header-hidden');
+                }
+                lastScroll = currentScroll;
+            });
+
+            // Mobile Menu Toggle
+            const menuBtn = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIconPath = document.getElementById('menu-icon-path');
+            
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                menuBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.contains('hidden')));
+                if (mobileMenu.classList.contains('hidden')) {
+                    menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                } else {
+                    menuIconPath.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                }
+            });
+
+            document.querySelectorAll('.mobile-link, .mobile-lang-btn').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    if (href === '#') {
+                        window.scrollTo({ top: 0, behavior: scrollBehavior });
+                        return;
+                    }
+                    document.querySelector(href).scrollIntoView({
+                        behavior: scrollBehavior
+                    });
+                });
+            });
+        });
+    </script>
+
+    <script>
+        // 言語ごとにページが分かれている。選んだ言語はブラウザの中だけに保存し、次にトップページを開いたときに使う
+        document.querySelectorAll('.lang-btn').forEach(link => link.addEventListener('click', () => {
+            localStorage.setItem('preferred-lang', link.dataset.lang);
+            sessionStorage.setItem('skip-splash', '1');
+        }));
+    </script>
+</body>
+
+</html>
