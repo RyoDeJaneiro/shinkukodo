@@ -1,5 +1,4 @@
 module.exports = {
-  darkMode: 'class',
   content: ['./src/index.html', './src/i18n.json', './privacy.html'],
   theme: {
     extend: {

@@ -41,7 +41,6 @@ html:not([lang="ja"]) .gwavr-reading {
     outline-offset: 4px;
     border-radius: 2px;
 }
-.dark :focus-visible { outline-color: #fff; }
 /* 言語を切り替えたときは、読み込み画面を出さない */
 .no-splash #splash-screen { display: none; }
 /* プライバシーポリシー: 選んだ言語の本文だけを表示する */
