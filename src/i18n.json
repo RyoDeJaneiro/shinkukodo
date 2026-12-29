@@ -1,7 +1,7 @@
 {
   "ja": {
-    "meta-title": "Digital Studio Shinku-Kodo | 真空工堂",
-    "meta-description": "個人開発から生まれたソフトウェア開発スタジオ「真空工堂（Digital Studio Shinku-Kodo）」の公式サイト。Webサービスとモバイルアプリを、企画から公開後の運用まで手がけています。",
+    "meta-title": "真空工堂（Shinku-Kodo）｜Webサービスとアプリの開発",
+    "meta-description": "個人開発から生まれたソフトウェア開発スタジオ「真空工堂（Shinku-Kodo）」の公式サイト。Webサービスとモバイルアプリを、企画から公開後の運用まで手がけています。",
     "nav-business": "開発実績",
     "nav-about": "概要",
     "nav-studio": "事業者情報",
@@ -37,7 +37,7 @@
     "studio-business-value": "モバイルアプリケーションおよびWebサービスの企画・開発・運営",
     "contact-title": "お問い合わせ",
     "contact-card-desc": "プロダクトへのご意見、取材や協業のご連絡は、こちらからお送りください。<br>通常、2〜3営業日以内にお返事します。",
-    "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved.",
+    "footer-rights": "&copy; 2026 Shinku-Kodo. All rights reserved.",
     "contact-btn": "フォームを開く",
     "fact-release": "公開",
     "fact-role": "担当",
@@ -52,7 +52,7 @@
     "footer-privacy": "プライバシーポリシー"
   },
   "en": {
-    "meta-title": "Digital Studio Shinku-Kodo",
+    "meta-title": "Shinku-Kodo | Web services and mobile apps",
     "meta-description": "Official site of Shinku-Kodo, a software studio that grew out of personal projects. I plan, build and run web services and mobile apps.",
     "nav-business": "Projects",
     "nav-about": "About",
@@ -89,7 +89,7 @@
     "studio-business-value": "Planning, development, and operation of mobile applications and web services",
     "contact-title": "Contact",
     "contact-card-desc": "For feedback on the products, press enquiries or ideas for working together, please use this form. I usually reply within 2–3 business days.",
-    "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved.",
+    "footer-rights": "&copy; 2026 Shinku-Kodo. All rights reserved.",
     "contact-btn": "Open the form",
     "fact-release": "Released",
     "fact-role": "Role",
@@ -104,8 +104,8 @@
     "footer-privacy": "Privacy policy"
   },
   "zh": {
-    "meta-title": "Digital Studio Shinku-Kodo | 真空工堂",
-    "meta-description": "从个人开发起步的软件开发工作室“真空工堂（Digital Studio Shinku-Kodo）”官方网站。从企划到上线后的运营，制作Web服务与移动应用。",
+    "meta-title": "Shinku-Kodo（真空工堂）｜Web服务与应用开发",
+    "meta-description": "从个人开发起步的软件开发工作室“真空工堂（Shinku-Kodo）”官方网站。从企划到上线后的运营，制作Web服务与移动应用。",
     "nav-business": "开发实绩",
     "nav-about": "简介",
     "nav-studio": "工作室信息",
@@ -141,7 +141,7 @@
     "studio-business-value": "移动应用和网络服务的策划、开发与运营",
     "contact-title": "联系",
     "contact-card-desc": "对产品的意见、采访或合作事宜，请通过此表单联系。通常会在2-3个工作日内回复。",
-    "footer-rights": "&copy; 2026 Digital Studio Shinku-Kodo. 保留所有权利。",
+    "footer-rights": "&copy; 2026 Shinku-Kodo. 保留所有权利。",
     "contact-btn": "打开表单",
     "fact-release": "发布",
     "fact-role": "负责",
@@ -156,7 +156,7 @@
     "footer-privacy": "隐私政策"
   },
   "ar": {
-    "meta-title": "استوديو Shinku-Kodo الرقمي",
+    "meta-title": "Shinku-Kodo | تطوير خدمات الويب والتطبيقات",
     "meta-description": "الموقع الرسمي لاستوديو Shinku-Kodo لتطوير البرمجيات، الذي بدأ من مشاريع شخصية. نعمل على خدمات الويب وتطبيقات الهاتف من التخطيط حتى التشغيل بعد الإطلاق.",
     "nav-business": "الأعمال",
     "nav-about": "نبذة",
@@ -193,7 +193,7 @@
     "studio-business-value": "تخطيط وتطوير وإدارة تطبيقات الهاتف المحمول وخدمات الويب",
     "contact-title": "اتصل بنا",
     "contact-card-desc": "لإرسال ملاحظاتك عن المنتجات أو طلبات المقابلات الصحفية أو مقترحات التعاون، استخدم هذا النموذج. نرد عادة خلال <span class='whitespace-nowrap'>2-3</span> أيام عمل.",
-    "footer-rights": "جميع الحقوق محفوظة &copy; 2026 لاستوديو Shinku-Kodo الرقمي.",
+    "footer-rights": "جميع الحقوق محفوظة &copy; 2026 لاستوديو Shinku-Kodo.",
     "contact-btn": "افتح النموذج",
     "fact-release": "الإصدار",
     "fact-role": "الدور",
