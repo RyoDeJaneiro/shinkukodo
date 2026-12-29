@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
     <title>プライバシーポリシー | 真空工堂</title>
     <meta name="description" content="真空工堂（Digital Studio Shinku-Kodo）のサイトとお問い合わせフォームでお預かりする情報の取り扱いについて。">
     <link rel="canonical" href="https://www.shinkukodo.com/privacy.html">
@@ -14,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
     <script>
-        // 言語と明暗は、トップページの表示を引き継ぐ
+        // 言語は、トップページの表示を引き継ぐ
         const LANGS = ['ja', 'en', 'zh', 'ar'];
         const setLanguage = (lang) => {
             document.documentElement.lang = lang;
@@ -23,16 +24,15 @@
         const browserLang = (navigator.language || '').toLowerCase().slice(0, 2);
         const pageLang = new URLSearchParams(location.search).get('lang');
         setLanguage([pageLang, localStorage.getItem('preferred-lang'), browserLang].find(l => LANGS.includes(l)) || 'en');
-        const theme = localStorage.getItem('color-theme');
-        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+        localStorage.removeItem('color-theme'); // 2026年12月まで保存していた、明暗の設定を消す
     </script>
 </head>
-<body class="bg-surface dark:bg-zunda text-zunda-light dark:text-gray-300 font-sans antialiased leading-relaxed">
-    <header class="border-b border-zunda/10 dark:border-white/10">
+<body class="bg-surface text-zunda-light font-sans antialiased leading-relaxed">
+    <header class="border-b border-zunda/10">
         <div class="max-w-6xl mx-auto px-6 lg:px-8 h-16 md:h-20 flex items-center">
                 <a href="/" class="flex items-center flex-shrink-0" aria-label="真空工堂 Shinku-Kodo">
-                    <svg viewBox="0 0 1000 1000" class="w-10 h-10 md:w-11 md:h-11 text-zunda dark:text-white" aria-hidden="true"><mask id="logo-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><rect width="1000" height="1000" fill="#fff"/><path transform="translate(-905 -385) scale(2)" d="M150 520 C214 548 276 520 334 480 C402 436 482 434 560 405 C632 378 660 342 744 322 C762 316 778 302 798 284 L806 318 L832 296 L829 340 C842 356 838 380 854 398 C848 418 832 428 812 421 C772 408 744 424 740 456 C780 474 834 456 880 494 C884 510 872 516 858 508 C800 494 750 530 692 527 C676 524 670 514 662 503 C612 545 560 542 512 547 C462 556 452 612 398 634 C350 652 326 650 304 688 L280 730 L220 730 C244 700 262 654 288 616 C338 594 346 546 358 502 C290 556 216 584 148 544 C138 536 140 518 150 520Z"/></mask><rect width="1000" height="1000" rx="180" fill="currentColor" mask="url(#logo-mark)"/></svg>
-                    <span class="ms-2.5 text-zunda dark:text-white">
+                    <svg viewBox="0 0 1000 1000" class="w-10 h-10 md:w-11 md:h-11 text-zunda" aria-hidden="true"><mask id="logo-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><rect width="1000" height="1000" fill="#fff"/><path transform="translate(-905 -385) scale(2)" d="M150 520 C214 548 276 520 334 480 C402 436 482 434 560 405 C632 378 660 342 744 322 C762 316 778 302 798 284 L806 318 L832 296 L829 340 C842 356 838 380 854 398 C848 418 832 428 812 421 C772 408 744 424 740 456 C780 474 834 456 880 494 C884 510 872 516 858 508 C800 494 750 530 692 527 C676 524 670 514 662 503 C612 545 560 542 512 547 C462 556 452 612 398 634 C350 652 326 650 304 688 L280 730 L220 730 C244 700 262 654 288 616 C338 594 346 546 358 502 C290 556 216 584 148 544 C138 536 140 518 150 520Z"/></mask><rect width="1000" height="1000" rx="180" fill="currentColor" mask="url(#logo-mark)"/></svg>
+                    <span class="ms-2.5 text-zunda">
                         <svg viewBox="63 0 111.2 51" class="logo-ja h-10 md:h-11 w-auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(63.4 1.6) scale(2.25)" stroke-width="1.5"><g transform="translate(0 0)"><path d="M5.5 0.5L5.5 3.3"/><path d="M1.4 1.25L9.6 1.25"/><path d="M2.3 9.5L2.3 4.2Q2.3 3.4 3.0999999999999996 3.4L7.8999999999999995 3.4Q8.7 3.4 8.7 4.2L8.7 9.5"/><path stroke-width="1.15" d="M2.3 5.45L8.7 5.45"/><path stroke-width="1.15" d="M2.3 7.4L8.7 7.4"/><path d="M0.5 9.5L10.5 9.5"/><path d="M2.9 9.7L1 11.5"/><path d="M8.1 9.7L10 11.5"/></g><g transform="translate(12.569 0)"><path d="M5.5 0.5L5.5 1.5"/><path d="M0.5 3.5L0.5 2.3Q0.5 1.5 1.3 1.5L9.7 1.5Q10.5 1.5 10.5 2.3L10.5 3.5"/><path d="M3.7 3.6L3.7 5.3Q3.7 6.1 2.9 6.1L0.7 6.1"/><path d="M7.3 3.6L7.3 5.3Q7.3 6.1 8.1 6.1L10.3 6.1"/><path d="M1.5 8.5L9.5 8.5"/><path d="M5.5 8.5L5.5 11.5"/><path d="M0.5 11.5L10.5 11.5"/></g><g transform="translate(25.138 0)"><path d="M1.5 1.5L9.5 1.5"/><path d="M5.5 1.5L5.5 11.5"/><path d="M0.5 11.5L10.5 11.5"/></g><g transform="translate(37.707 0)"><path d="M5.5 0.5L5.5 2.5"/><path d="M2.1 0.5L2.9 2.5"/><path d="M8.9 0.5L8.1 2.5"/><path d="M0.5 4.5L0.5 3.3Q0.5 2.5 1.3 2.5L9.7 2.5Q10.5 2.5 10.5 3.3L10.5 4.5"/><path d="M2.7 5.5Q2.7 4.7 3.5 4.7L7.500000000000001 4.7Q8.3 4.7 8.3 5.5L8.3 6.1000000000000005Q8.3 6.9 7.500000000000001 6.9L3.5 6.9Q2.7 6.9 2.7 6.1000000000000005Z"/><path d="M5.5 6.9L5.5 11.5"/><path d="M1.5 9.1L9.5 9.1"/><path d="M0.5 11.5L10.5 11.5"/></g></g></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(63.4 37) scale(1.338)" stroke-width="1.6"><g transform="translate(0 0)"><path d="M5.4 0.6L2.1 0.6Q0.6 0.6 0.6 2.1L0.6 3Q0.6 4.5 2.1 4.5L3.9000000000000004 4.5Q5.4 4.5 5.4 6L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L0.6 8.4"/></g><g transform="translate(8.3 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.4 0.6L5.4 8.4"/><path d="M0.6 4.5L5.4 4.5"/></g><g transform="translate(16.6 0)"><path d="M0.6 0.6L0.6 8.4"/></g><g transform="translate(20.1 0)"><path d="M0.6 8.4L0.6 0.85Q0.6 0.6 0.7349165286801079 0.8104697847409684L5.4650834713198915 8.189530215259031Q5.6 8.4 5.6 8.15L5.6 0.6"/></g><g transform="translate(28.6 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(36.8 0)"><path d="M0.6 0.6L0.6 6.9Q0.6 8.4 2.1 8.4L3.9000000000000004 8.4Q5.4 8.4 5.4 6.9L5.4 0.6"/></g><g transform="translate(45.1 0)"><path d="M0.5 4.5L2.9 4.5"/></g><g transform="translate(50.8 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(59 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g><g transform="translate(67.3 0)"><path d="M.6 .6H3Q5.4 .6 5.4 3V6Q5.4 8.4 3 8.4H.6Z"/></g><g transform="translate(75.6 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g></g></svg>
                         <svg viewBox="63 0 192.4 51" class="logo-en h-10 md:h-11 w-auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(64 15) scale(2.333)" stroke-width="1.6"><g transform="translate(0 0)"><path d="M5.4 0.6L2.1 0.6Q0.6 0.6 0.6 2.1L0.6 3Q0.6 4.5 2.1 4.5L3.9000000000000004 4.5Q5.4 4.5 5.4 6L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L0.6 8.4"/></g><g transform="translate(8.3 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.4 0.6L5.4 8.4"/><path d="M0.6 4.5L5.4 4.5"/></g><g transform="translate(16.6 0)"><path d="M0.6 0.6L0.6 8.4"/></g><g transform="translate(20.1 0)"><path d="M0.6 8.4L0.6 0.85Q0.6 0.6 0.7349165286801079 0.8104697847409684L5.4650834713198915 8.189530215259031Q5.6 8.4 5.6 8.15L5.6 0.6"/></g><g transform="translate(28.6 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(36.8 0)"><path d="M0.6 0.6L0.6 6.9Q0.6 8.4 2.1 8.4L3.9000000000000004 8.4Q5.4 8.4 5.4 6.9L5.4 0.6"/></g><g transform="translate(45.1 0)"><path d="M0.5 4.5L2.9 4.5"/></g><g transform="translate(50.8 0)"><path d="M0.6 0.6L0.6 8.4"/><path d="M5.2 0.6L2.1268633223356046 4.345385325903482Q2 4.5 2.1268633223356046 4.654614674096518L5.2 8.4"/><path d="M0.6 4.5L2 4.5"/></g><g transform="translate(59 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g><g transform="translate(67.3 0)"><path d="M.6 .6H3Q5.4 .6 5.4 3V6Q5.4 8.4 3 8.4H.6Z"/></g><g transform="translate(75.6 0)"><path d="M0.6 2.1Q0.6 0.6 2.1 0.6L3.9000000000000004 0.6Q5.4 0.6 5.4 2.1L5.4 6.9Q5.4 8.4 3.9000000000000004 8.4L2.1 8.4Q0.6 8.4 0.6 6.9Z"/></g></g></svg>
                     </span>
@@ -42,283 +42,287 @@
 
     <main class="max-w-6xl mx-auto px-6 lg:px-8 pt-8 pb-24 md:pb-32">
         <div id="lang-switch" class="flex flex-wrap gap-x-6 gap-y-2 mb-12 md:mb-16 text-sm">
-                <button type="button" data-lang="ja" lang="ja" class="hover:text-zunda dark:hover:text-white aria-pressed:font-bold aria-pressed:text-zunda dark:aria-pressed:text-white">日本語</button>
-                <button type="button" data-lang="en" lang="en" class="hover:text-zunda dark:hover:text-white aria-pressed:font-bold aria-pressed:text-zunda dark:aria-pressed:text-white">English</button>
-                <button type="button" data-lang="zh" lang="zh-Hans" class="hover:text-zunda dark:hover:text-white aria-pressed:font-bold aria-pressed:text-zunda dark:aria-pressed:text-white">简体中文</button>
-                <button type="button" data-lang="ar" lang="ar" class="hover:text-zunda dark:hover:text-white aria-pressed:font-bold aria-pressed:text-zunda dark:aria-pressed:text-white">العربية</button>
+                <button type="button" data-lang="ja" lang="ja" class="hover:text-zunda aria-pressed:font-bold aria-pressed:text-zunda">日本語</button>
+                <button type="button" data-lang="en" lang="en" class="hover:text-zunda aria-pressed:font-bold aria-pressed:text-zunda">English</button>
+                <button type="button" data-lang="zh" lang="zh-Hans" class="hover:text-zunda aria-pressed:font-bold aria-pressed:text-zunda">简体中文</button>
+                <button type="button" data-lang="ar" lang="ar" class="hover:text-zunda aria-pressed:font-bold aria-pressed:text-zunda">العربية</button>
         </div>
 
         <article data-lang-block="ja" lang="ja" dir="ltr">
-            <h1 class="heading text-3xl md:text-4xl font-bold text-zunda dark:text-white">プライバシーポリシー</h1>
+            <h1 class="heading text-3xl md:text-4xl font-bold text-zunda">プライバシーポリシー</h1>
             <div class="mt-12 md:mt-16">
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">1. 事業者</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">1. 事業者</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>真空工堂（Digital Studio Shinku-Kodo）<br>〒060-0004<br>北海道札幌市中央区北4条西6-1-3</p>
                         <p>事業者の氏名は、ご本人からのお求めに応じて、遅滞なくお答えします。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">2. 対象</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">2. 対象</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>このサイト（shinkukodo.com）と、お問い合わせフォームでお預かりする情報について定めます。GWAVR と Rootna には、それぞれのプライバシーポリシーがあります。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">3. お預かりする情報</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">3. お預かりする情報</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>お問い合わせフォームに入力された、お名前、メールアドレス、ご相談の内容をお預かりします。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">4. 使う目的</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">4. 使う目的</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>ご相談へのお返事と、その後のご相談のやり取り（お見積もりを含みます）のためだけに使います。広告や営業のメールは送りません。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">5. 第三者への提供</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">5. 第三者への提供</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">6. 利用している外部のサービス</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">6. 利用している外部のサービス</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>フォームの受け付けと保管には、Google フォームを使っています。入力された情報は、日本国外にある Google のサーバーに保存されることがあります。</p>
                         <p>このサイトの配信には Vercel、文字の読み込みには Google Fonts を使っています。ページを開くと、IPアドレスやブラウザの種類などの情報が、これらの事業者に送られます。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">7. Cookie とアクセス解析</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">7. Cookie とアクセス解析</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
-                        <p>このサイトでは、アクセス解析や広告のための Cookie を使っていません。選んだ言語と、明るい・暗い表示の設定だけを、お使いのブラウザの中に保存します。この設定が当方に送られることはありません。</p>
+                        <p>このサイトでは、アクセス解析や広告のための Cookie を使っていません。選んだ言語だけを、お使いのブラウザの中に保存します。この設定が当方に送られることはありません。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">8. 保管する期間</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">8. 保管する期間</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>ご相談が終わってから1年を目安に削除します。ご依頼をいただいた場合は、契約や法令で必要な期間、保管します。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">9. 確認、訂正、削除のご希望</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">9. 確認、訂正、削除のご希望</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>お預かりした情報の確認、訂正、削除、利用の停止を希望されるときは、<a class="link" href="https://docs.google.com/forms/d/e/1FAIpQLSde3TtI-mnLwc7NY_RBgc-FOOxHeX1v97trWpxfikStAk3AfA/viewform" target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a>からご連絡ください。ご本人であることを確かめたうえで対応します。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">10. 改定</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">10. 改定</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>内容を変えたときは、このページに掲載します。</p>
                         <p>制定日: 2026年12月27日</p>
+                        <p>改定日: 2026年12月29日</p>
                     </div>
                 </section>
             </div>
         </article>
         <article data-lang-block="en" lang="en" dir="ltr">
-            <h1 class="heading text-3xl md:text-4xl font-bold text-zunda dark:text-white">Privacy policy</h1>
+            <h1 class="heading text-3xl md:text-4xl font-bold text-zunda">Privacy policy</h1>
             <p class="mt-6 text-sm">This is a translation. If it differs from the Japanese version, the Japanese version applies.</p>
             <div class="mt-12 md:mt-16">
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">1. Who is responsible</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">1. Who is responsible</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>Digital Studio Shinku-Kodo<br>6-1-3 Kita 4-jo Nishi, Chuo-ku, Sapporo, Hokkaido 060-0004, Japan</p>
                         <p>If your information is held here, you can ask for the name of the person who runs the studio and will be told without delay.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">2. What this covers</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">2. What this covers</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>This policy covers this website (shinkukodo.com) and the information you send through the contact form. GWAVR and Rootna have their own privacy policies.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">3. Information collected</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">3. Information collected</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>Your name, your email address and your message, as entered in the contact form.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">4. How it is used</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">4. How it is used</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>Only to reply to you and to continue the conversation that follows, including estimates. You will not be sent advertising or sales email.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">5. Sharing with others</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">5. Sharing with others</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>Your information is not given to third parties without your consent, except where the law requires it.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">6. Outside services</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">6. Outside services</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>The contact form is received and stored with Google Forms. What you enter may be stored on Google servers outside Japan.</p>
                         <p>This site is hosted on Vercel, and loads its fonts from Google Fonts. When you open a page, information such as your IP address and browser type is sent to these companies.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">7. Cookies and analytics</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">7. Cookies and analytics</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
-                        <p>This site does not use cookies for analytics or advertising. It only stores your choice of language and of light or dark display in your own browser. These settings are not sent to me.</p>
+                        <p>This site does not use cookies for analytics or advertising. It only stores your choice of language in your own browser. This setting is not sent to me.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">8. How long it is kept</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">8. How long it is kept</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>Your information is deleted about one year after the conversation ends. If you go on to commission work, it is kept for as long as the contract or the law requires.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">9. Access, correction and deletion</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">9. Access, correction and deletion</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>To see, correct or delete your information, or to stop its use, please write through the <a class="link" href="https://docs.google.com/forms/d/e/1FAIpQLSde3TtI-mnLwc7NY_RBgc-FOOxHeX1v97trWpxfikStAk3AfA/viewform" target="_blank" rel="noopener noreferrer">contact form</a>. I will confirm that the request comes from you before acting on it.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">10. Changes</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">10. Changes</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>Any changes will be posted on this page.</p>
                         <p>Effective: December 27, 2026</p>
+                        <p>Revised: December 29, 2026</p>
                     </div>
                 </section>
             </div>
         </article>
         <article data-lang-block="zh" lang="zh-Hans" dir="ltr">
-            <h1 class="heading text-3xl md:text-4xl font-bold text-zunda dark:text-white">隐私政策</h1>
+            <h1 class="heading text-3xl md:text-4xl font-bold text-zunda">隐私政策</h1>
             <p class="mt-6 text-sm">本页为译文。如与日文版有出入，以日文版为准。</p>
             <div class="mt-12 md:mt-16">
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">1. 经营者</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">1. 经营者</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>真空工堂（Digital Studio Shinku-Kodo）<br>日本北海道札幌市中央区北4条西6-1-3<br>邮编：060-0004</p>
                         <p>如您本人提出要求，我们会及时告知经营者的姓名。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">2. 适用范围</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">2. 适用范围</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>本政策适用于本网站（shinkukodo.com）以及通过联系表单收到的信息。GWAVR 和 Rootna 各有自己的隐私政策。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">3. 收集的信息</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">3. 收集的信息</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>您在联系表单中填写的姓名、邮箱地址和咨询内容。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">4. 使用目的</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">4. 使用目的</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>仅用于回复您的咨询以及之后的沟通（包括报价）。我们不会发送广告或推销邮件。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">5. 向第三方提供</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">5. 向第三方提供</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>除法律法规要求的情况外，未经您本人同意，不会向第三方提供。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">6. 使用的外部服务</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">6. 使用的外部服务</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>联系表单的接收和保存使用 Google 表单。您填写的信息可能会保存在日本境外的 Google 服务器上。</p>
                         <p>本网站由 Vercel 托管，并从 Google Fonts 加载字体。打开页面时，IP地址、浏览器类型等信息会发送给这两家公司。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">7. Cookie 与访问分析</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">7. Cookie 与访问分析</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
-                        <p>本网站不使用用于访问分析或广告的 Cookie。只会把您选择的语言和明暗显示设置保存在您自己的浏览器中，这些设置不会发送给我们。</p>
+                        <p>本网站不使用用于访问分析或广告的 Cookie。只会把您选择的语言保存在您自己的浏览器中，该设置不会发送给我们。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">8. 保存期限</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">8. 保存期限</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>咨询结束后，大约一年内删除。如果您委托了开发，则在合同或法律法规要求的期限内保存。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">9. 查询、更正与删除</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">9. 查询、更正与删除</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>如需查询、更正、删除您的信息或停止使用，请通过<a class="link" href="https://docs.google.com/forms/d/e/1FAIpQLSde3TtI-mnLwc7NY_RBgc-FOOxHeX1v97trWpxfikStAk3AfA/viewform" target="_blank" rel="noopener noreferrer">联系表单</a>与我们联系。确认是您本人后，我们会进行处理。</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">10. 修订</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">10. 修订</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>内容如有变更，会在本页公布。</p>
                         <p>制定日期：2026年12月27日</p>
+                        <p>修订日期：2026年12月29日</p>
                     </div>
                 </section>
             </div>
         </article>
         <article data-lang-block="ar" lang="ar" dir="rtl">
-            <h1 class="heading text-3xl md:text-4xl font-bold text-zunda dark:text-white">سياسة الخصوصية</h1>
+            <h1 class="heading text-3xl md:text-4xl font-bold text-zunda">سياسة الخصوصية</h1>
             <p class="mt-6 text-sm">هذه ترجمة. وفي حال وجود اختلاف، تُعتمد النسخة اليابانية.</p>
             <div class="mt-12 md:mt-16">
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">1. الجهة المسؤولة</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">1. الجهة المسؤولة</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>استوديو Shinku-Kodo الرقمي<br>6-1-3 كيتا 4-جو نيشي، تشو-كو، سابورو، هوكايدو 060-0004، اليابان</p>
                         <p>إذا كانت لدينا معلومات تخصك، يمكنك طلب اسم صاحب الاستوديو وسنجيبك دون تأخير.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">2. نطاق السياسة</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">2. نطاق السياسة</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>تشمل هذه السياسة هذا الموقع (shinkukodo.com) والمعلومات التي ترسلها عبر نموذج الاتصال. ولكل من GWAVR و&nbsp;Rootna سياسة خصوصية خاصة به.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">3. المعلومات التي نتلقاها</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">3. المعلومات التي نتلقاها</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>الاسم والبريد الإلكتروني ونص الرسالة، كما تدخلها في نموذج الاتصال.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">4. الغرض من الاستخدام</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">4. الغرض من الاستخدام</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>نستخدمها فقط للرد عليك ومتابعة المحادثة بعد ذلك، بما في ذلك تقدير التكلفة. ولا نرسل رسائل إعلانية أو تسويقية.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">5. مشاركتها مع الغير</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">5. مشاركتها مع الغير</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>لا نقدّم معلوماتك إلى أي طرف ثالث دون موافقتك، إلا إذا اقتضى القانون ذلك.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">6. الخدمات الخارجية المستخدمة</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">6. الخدمات الخارجية المستخدمة</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>نستخدم Google Forms لاستلام الرسائل وحفظها، وقد تُحفظ المعلومات التي تدخلها على خوادم Google خارج اليابان.</p>
                         <p>يُستضاف هذا الموقع على Vercel، ويحمّل الخطوط من Google Fonts. وعند فتح الصفحة تُرسل إلى هاتين الشركتين معلومات مثل عنوان IP ونوع المتصفح.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">7. ملفات الارتباط والتحليلات</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">7. ملفات الارتباط والتحليلات</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
-                        <p>لا يستخدم هذا الموقع ملفات ارتباط (Cookies) للتحليلات أو الإعلانات. ويحفظ في متصفحك فقط اللغة التي اخترتها ووضع العرض الفاتح أو الداكن، ولا تُرسل هذه الإعدادات إلينا.</p>
+                        <p>لا يستخدم هذا الموقع ملفات ارتباط (Cookies) للتحليلات أو الإعلانات. ويحفظ في متصفحك فقط اللغة التي اخترتها، ولا يُرسل هذا الإعداد إلينا.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">8. مدة الحفظ</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">8. مدة الحفظ</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>نحذف المعلومات بعد نحو سنة من انتهاء المحادثة. وإذا كلّفتنا بعمل، نحفظها للمدة التي يتطلبها العقد أو القانون.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">9. الاطلاع والتصحيح والحذف</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">9. الاطلاع والتصحيح والحذف</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>لطلب الاطلاع على معلوماتك أو تصحيحها أو حذفها أو إيقاف استخدامها، راسلنا عبر <a class="link" href="https://docs.google.com/forms/d/e/1FAIpQLSde3TtI-mnLwc7NY_RBgc-FOOxHeX1v97trWpxfikStAk3AfA/viewform" target="_blank" rel="noopener noreferrer">نموذج الاتصال</a>. وسننفذ الطلب بعد التأكد من هويتك.</p>
                     </div>
                 </section>
-                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 dark:border-white/15 py-8">
-                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda dark:text-white">10. التعديلات</h2>
+                <section class="grid md:grid-cols-12 gap-x-10 gap-y-3 border-t border-zunda/15 py-8">
+                    <h2 class="heading md:col-span-4 leading-8 font-bold text-zunda">10. التعديلات</h2>
                     <div class="md:col-span-8 max-w-2xl space-y-3 leading-loose">
                         <p>ننشر أي تعديل في هذه الصفحة.</p>
                         <p>تاريخ السريان: 27 ديسمبر 2026</p>
+                        <p>تاريخ التعديل: 29 ديسمبر 2026</p>
                     </div>
                 </section>
             </div>
@@ -326,7 +330,7 @@
     </main>
 
     <footer class="max-w-6xl mx-auto px-6 lg:px-8">
-        <div class="border-t border-zunda/15 dark:border-white/15 py-8 text-sm text-zunda-light dark:text-gray-400">
+        <div class="border-t border-zunda/15 py-8 text-sm text-zunda-light">
             <p><bdi dir="ltr">&copy; 2026 Digital Studio Shinku-Kodo. All rights reserved.</bdi></p>
         </div>
     </footer>

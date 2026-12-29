@@ -114,14 +114,13 @@ const server = http.createServer((req, res) => {
   check(atTop, 'ロゴを押すとページの先頭に戻る');
   check(!badLinks.length, 'ページ内リンクをクリックしてもエラーにならない', badLinks.join('\n      '));
 
-  // ダークモード
-  const isDark = p => p.evaluate(() => document.documentElement.classList.contains('dark'));
-  const before = await isDark(page);
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await page.click('#theme-toggle');
-  const after = await isDark(page);
+  // 端末がダークモードで、以前の明暗の設定が残っていても、明るい表示のまま
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.evaluate(() => localStorage.setItem('color-theme', 'dark'));
   await page.reload();
-  check(before !== after && await isDark(page) === after, 'ダークモードを切り替えられ、再読み込み後も保たれる');
+  const light = await page.evaluate(() => ({ background: getComputedStyle(document.body).backgroundColor, saved: localStorage.getItem('color-theme'), toggle: !!document.getElementById('theme-toggle') }));
+  check(light.background === 'rgb(250, 250, 250)' && !light.saved && !light.toggle, '端末がダークモードでも明るい表示のまま', JSON.stringify(light));
+  await page.emulateMedia({ colorScheme: null });
   const external = await page.$$eval('a[href^="http"]', els => [...new Set(els.map(e => e.href))]);
   await page.context().close();
 
@@ -203,9 +202,6 @@ const server = http.createServer((req, res) => {
       await page.screenshot({ path: path.join(OUT, `${width}-${lang}.png`), fullPage: true });
     }
     await setLang(page, 'ja');
-    await page.click('#theme-toggle');
-    await page.waitForTimeout(1200);
-    await page.screenshot({ path: path.join(OUT, `${width}-ja-dark.png`), fullPage: true });
     check(!page.errors.length, `幅 ${width}: 操作中に JavaScript エラーがない`, page.errors.join(' / '));
     await page.context().close();
   }));
